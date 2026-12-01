@@ -89,7 +89,7 @@ for idx, h in enumerate(heads):
         % (esc(name), esc(code), esc(verdict), esc(score), render(body)))
 
 DOC = """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>每日股票分析 · __DATE__</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><title>每日股票分析 · __DATE__</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#12151c;color:#e6e9f0;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:16px}
 .wrap{max-width:720px;margin:0 auto}
@@ -98,6 +98,7 @@ DOC = """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 .big{font-size:22px;font-weight:600;color:#8fb8f0}.lbl{color:#8b93a1;font-size:13px;margin-top:4px}
 .tools{display:flex;gap:8px;margin:0 0 12px}.tools button{flex:1;background:#1b2030;color:#8fb8f0;border:1px solid #3a4662;border-radius:8px;padding:7px 0;font-size:13px}
 .hint{color:#8b93a1;font-size:13px;margin:0 0 10px}
+.tip{background:#232a3c;border:1px solid #6686c6;color:#bfd5ff;border-radius:8px;padding:9px 12px;font-size:14px;margin:0 0 12px}
 details.stock{background:#1b2030;border:1px solid #2c3448;border-radius:10px;margin-bottom:9px;overflow:hidden}
 details.stock summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px}
 details.stock summary::-webkit-details-marker{display:none}
@@ -119,10 +120,11 @@ details[open] summary{border-bottom:1px solid #2c3448}
 </style></head><body><div class="wrap">
 <div class="hd">每日股票分析</div><div class="sub">__DATE____MARKET__ · 点开股票名看完整分析</div>
 <div class="card"><div class="big">共分析 __N__ 只</div><div class="lbl">买入 __BUY__ · 观望 __WATCH__ · 卖出 __SELL__</div></div>
+<div class="tip">↓ 点下面任意一只股票，展开看完整分析</div>
 <div class="tools"><button onclick="ta(1)">全部展开</button><button onclick="ta(0)">全部收起</button></div>
 __ROWS__
 <div class="ft">本页展示每只股票的完整 AI 分析，不含持仓成本、股数与账户信息。<br>工作日 18:00（北京时间）更新，此处显示最近一次分析。<br>内容由 AI 生成，仅供研究参考，不构成投资建议。</div>
-</div><script>function ta(o){document.querySelectorAll('details.stock').forEach(function(d){d.open=!!o})}</script></body></html>"""
+</div><script>function ta(o){document.querySelectorAll('details.stock').forEach(function(d){d.open=!!o})}document.querySelectorAll('details.stock > summary').forEach(function(s){s.addEventListener('click',function(e){e.preventDefault();var d=s.parentNode;d.open=!d.open})});</script></body></html>"""
 
 doc = (DOC.replace("__DATE__", esc(date))
           .replace("__MARKET__", (" · " + esc(market)) if market else "")
