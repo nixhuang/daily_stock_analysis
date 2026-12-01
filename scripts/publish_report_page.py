@@ -123,7 +123,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <div class="tip">↓ 点下面任意一只股票，展开看完整分析</div>
 <div class="tools"><button onclick="ta(1)">全部展开</button><button onclick="ta(0)">全部收起</button></div>
 __ROWS__
-<div class="ft">本页展示每只股票的完整 AI 分析，不含持仓成本、股数与账户信息。<br>工作日 18:00（北京时间）更新，此处显示最近一次分析。<br>内容由 AI 生成，仅供研究参考，不构成投资建议。</div>
+<div class="ft">本页展示每只股票的完整 AI 分析，不含持仓成本、股数与账户信息。<br>工作日 08:10（北京时间）启动更新，此处显示最近一次分析。<br>内容由 AI 生成，仅供研究参考，不构成投资建议。</div>
 </div><script>function ta(o){document.querySelectorAll('details.stock').forEach(function(d){d.open=!!o})}document.querySelectorAll('details.stock > summary').forEach(function(s){s.addEventListener('click',function(e){e.preventDefault();var d=s.parentNode;d.open=!d.open})});</script></body></html>"""
 
 doc = (DOC.replace("__DATE__", esc(date))
