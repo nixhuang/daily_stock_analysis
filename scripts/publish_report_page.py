@@ -10,7 +10,7 @@ m = re.search(r"(20\d{2})(\d{2})(\d{2})", os.path.basename(path))
 date = "%s-%s-%s" % (m.group(1), m.group(2), m.group(3)) if m else "今日"
 mt = re.search(r"市场状态：(.+)", head)
 market = mt.group(1).strip() if mt else ""
-st = re.search(r"共分析\s*\*\*(\d+)\*\*\s*只股票\s*\|\s*买入:(\d+)\s*观望:(\d+)\s*卖出:(\d+)", head)
+st = re.search(r"共分析\s*\*\*(\d+)\*\*.*?买入:(\d+).*?观望:(\d+).*?卖出:(\d+)", head)
 counts = st.groups() if st else ("?", "?", "?", "?")
 
 summary_map = {}
@@ -76,7 +76,7 @@ def render(md):
 rows = []
 for idx, h in enumerate(heads):
     code = h.group(2)
-    name = h.group(1).strip("  ") .lstrip("🟢🟡🔴⚪ ")
+    name = h.group(1).lstrip("🟢🟡🔴⚪ ").strip()
     end = heads[idx+1].start() if idx+1 < len(heads) else len(text)
     body = text[h.end():end]
     if not SHOW_POINTS:
