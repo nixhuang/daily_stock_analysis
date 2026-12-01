@@ -181,8 +181,10 @@ DOC = """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#12151c;color:#e6e9f0;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:16px}
 .wrap{max-width:720px;margin:0 auto}
-.hd{font-size:20px;font-weight:600;margin:0 0 4px}.sub{color:#8b93a1;font-size:14px;margin-bottom:10px}
-.tools{display:flex;gap:8px;margin:0 0 12px}.tools button{flex:1;background:#1b2030;color:#8fb8f0;border:1px solid #3a4662;border-radius:8px;padding:7px 0;font-size:13px}
+.topline{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 0 10px}
+.hd{font-size:20px;font-weight:600;margin:0}.dt{color:#8b93a1;font-size:13.5px}
+.counts{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;background:#1b2030;border:1px solid #3a4662;border-radius:10px;padding:9px 14px;margin:0 0 12px;font-size:16px;color:#cfd6e6}
+.counts b{font-size:19px;font-weight:600;color:#bfd5ff;margin:0 2px}.counts .sp{color:#4c566b}
 details.stock{background:#1b2030;border:1px solid #2c3448;border-radius:10px;margin-bottom:9px;overflow:hidden}
 details.stock summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px}
 details.stock summary::-webkit-details-marker{display:none}
@@ -210,16 +212,16 @@ details[open] summary{border-bottom:1px solid #2c3448}
 .full th{background:#232a3c;color:#bfd5ff;font-weight:500;white-space:nowrap}
 .ft{color:#8b93a1;font-size:13px;line-height:1.7;margin:16px 2px 30px;border-top:1px solid #2c3448;padding-top:12px}
 </style></head><body><div class="wrap">
-<div class="hd">每日股票分析</div><div class="sub">__DATE____MARKET____COUNTS__</div>
-<div class="tools"><button onclick="ta(1)">全部展开</button><button onclick="ta(0)">全部收起</button></div>
+<div class="topline"><div class="hd">每日股票分析</div><div class="dt">__DATE____MARKET__</div></div>
+<div class="counts">共 <b>__N__</b> 只<span class="sp">·</span>买入 <b>__BUY__</b><span class="sp">·</span>观望 <b>__WATCH__</b><span class="sp">·</span>卖出 <b>__SELL__</b></div>
 __ROWS__
 <div class="ft">本页展示每只股票的完整 AI 分析，不含持仓成本、股数与账户信息。<br>工作日早上 08:10 开始生成，约半小时后更新；此处显示最近一次分析。<br>内容由 AI 生成，仅供研究参考，不构成投资建议。</div>
-</div><script>function ta(o){document.querySelectorAll('details.stock').forEach(function(d){d.open=!!o})}document.querySelectorAll('details.stock > summary').forEach(function(s){s.addEventListener('click',function(e){e.preventDefault();var d=s.parentNode;d.open=!d.open})});(function(){var h=decodeURIComponent(location.hash.replace(/^#/,''));if(!h)return;var n=function(x){return x.toUpperCase().replace(/[^A-Z0-9]+/g,'-')};var w=n(h.replace(/^stock-/,''));document.querySelectorAll('details.stock').forEach(function(d){if(n(d.id.replace(/^stock-/,''))===w){d.open=true;d.scrollIntoView({block:'start'})}})})();</script></body></html>"""
+</div><script>function closeothers(d){document.querySelectorAll('details.stock').forEach(function(x){if(x!==d)x.open=false})}document.querySelectorAll('details.stock > summary').forEach(function(s){s.addEventListener('click',function(e){e.preventDefault();var d=s.parentNode,y=d.getBoundingClientRect().top;if(!d.open)closeothers(d);d.open=!d.open;window.scrollBy(0,d.getBoundingClientRect().top-y)})});(function(){var h=decodeURIComponent(location.hash.replace(/^#/,''));if(!h)return;var n=function(x){return x.toUpperCase().replace(/[^A-Z0-9]+/g,'-')};var w=n(h.replace(/^stock-/,''));document.querySelectorAll('details.stock').forEach(function(d){if(n(d.id.replace(/^stock-/,''))===w){closeothers(d);d.open=true;d.scrollIntoView({block:'start'})}})})();</script></body></html>"""
 
 doc = (DOC.replace("__DATE__", esc(date))
           .replace("__MARKET__", (" · " + esc(market)) if market else "")
-          .replace("__COUNTS__", " · 共 %s 只 · 买入 %s · 观望 %s · 卖出 %s"
-                   % tuple(esc(str(x)) for x in counts[:4]))
+          .replace("__N__", esc(str(counts[0]))).replace("__BUY__", esc(str(counts[1])))
+          .replace("__WATCH__", esc(str(counts[2]))).replace("__SELL__", esc(str(counts[3])))
           .replace("__ROWS__", "\n".join(rows)))
 os.makedirs("site", exist_ok=True)
 open("site/index.html", "w", encoding="utf-8").write(doc)
