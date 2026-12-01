@@ -1,17 +1,347 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>每日股票分析 · 2026-12-01</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#12151c;color:#e6e9f0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:16px}
-.wrap{max-width:680px;margin:0 auto}.hd{font-size:20px;font-weight:600;margin:0 0 4px}.sub{color:#8b93a1;font-size:14px;margin-bottom:18px}
-.card{background:#1b2030;border:1px solid #2c3448;border-radius:12px;padding:16px;margin-bottom:14px}
-.big{font-size:22px;font-weight:600;color:#8fb8f0}.lbl{color:#8b93a1;font-size:13px;margin-top:6px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #2c3448}
-.row:last-child{border-bottom:0}.nm{font-size:15px}.code{color:#8b93a1;font-size:13px;margin-left:6px}
-.vd{font-size:14px;white-space:nowrap}.sc{display:inline-block;margin-left:10px;color:#f0c674}.tr{display:inline-block;margin-left:10px;color:#8b93a1;font-size:13px}
-.ft{color:#8b93a1;font-size:13px;line-height:1.7;margin-top:18px}
+*{box-sizing:border-box}body{margin:0;background:#12151c;color:#e6e9f0;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:16px}
+.wrap{max-width:720px;margin:0 auto}
+.hd{font-size:20px;font-weight:600;margin:0 0 4px}.sub{color:#8b93a1;font-size:14px;margin-bottom:14px}
+.card{background:#1b2030;border:1px solid #2c3448;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.big{font-size:22px;font-weight:600;color:#8fb8f0}.lbl{color:#8b93a1;font-size:13px;margin-top:4px}
+.tools{display:flex;gap:8px;margin:0 0 12px}.tools button{flex:1;background:#1b2030;color:#8fb8f0;border:1px solid #3a4662;border-radius:8px;padding:7px 0;font-size:13px}
+.hint{color:#8b93a1;font-size:13px;margin:0 0 10px}
+details.stock{background:#1b2030;border:1px solid #2c3448;border-radius:10px;margin-bottom:9px;overflow:hidden}
+details.stock summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px}
+details.stock summary::-webkit-details-marker{display:none}
+.nm{font-size:15px;font-weight:500}.code{color:#8b93a1;font-size:13px;font-weight:400;margin-left:7px}
+.vd{font-size:14px;white-space:nowrap;color:#f0c674}.sc{color:#bfd5ff;margin-left:9px}
+.chev{display:inline-block;margin-left:9px;color:#8b93a1;transition:transform .18s}
+details[open] .chev{transform:rotate(180deg)}
+details[open] summary{border-bottom:1px solid #2c3448}
+.body{padding:6px 14px 14px}
+.body h4{font-size:15px;color:#8fb8f0;margin:16px 0 7px;padding-top:9px;border-top:1px solid #2c3448}
+.body h4:first-child{border-top:0;margin-top:8px;padding-top:0}
+.body p{margin:6px 0;font-size:14px}.body b{color:#fff;font-weight:600}
+.body ul{margin:6px 0;padding-left:20px}.body li{font-size:14px;margin:3px 0}
+.body blockquote{margin:8px 0;padding:8px 10px;background:#232a3c;border-left:3px solid #6686c6;border-radius:0 6px 6px 0;font-size:14px;color:#cfd6e6}
+.tw{overflow-x:auto;margin:8px 0}.body table{border-collapse:collapse;width:100%;min-width:470px;font-size:13px}
+.body th,.body td{border:1px solid #33405a;padding:5px 8px;text-align:left;vertical-align:top}
+.body th{background:#232a3c;color:#bfd5ff;font-weight:500;white-space:nowrap}
+.ft{color:#8b93a1;font-size:13px;line-height:1.7;margin:16px 2px 30px;border-top:1px solid #2c3448;padding-top:12px}
 </style></head><body><div class="wrap">
-<div class="hd">每日股票分析 · 摘要</div><div class="sub">2026-12-01 · 美股 · 盘后</div>
+<div class="hd">每日股票分析</div><div class="sub">2026-12-01 · 美股 · 盘后 · 点开股票名看完整分析</div>
 <div class="card"><div class="big">共分析 3 只</div><div class="lbl">买入 0 · 观望 3 · 卖出 0</div></div>
-<div class="card"><div class="row"><div class="nm">Alphabet Inc.<span class="code">GOOGL</span></div><div class="vd">观望<span class="sc">48</span><span class="tr">震荡</span></div></div><div class="row"><div class="nm">Broadcom Inc.<span class="code">AVGO</span></div><div class="vd">观望<span class="sc">48</span><span class="tr">震荡</span></div></div><div class="row"><div class="nm">Uber Technologies, Inc.<span class="code">UBER</span></div><div class="vd">观望<span class="sc">44</span><span class="tr">看空</span></div></div></div>
-<div class="ft">本页只公开当天摘要，不含买卖点位、操作建议、持仓成本与个股明细。<br>工作日 18:00（北京时间）更新；此处显示的是最近一次分析。<br>内容由 AI 生成，仅供研究参考，不构成投资建议。</div>
-</div></body></html>
+<div class="tools"><button onclick="ta(1)">全部展开</button><button onclick="ta(0)">全部收起</button></div>
+<details class="stock"><summary><span class="nm">Alphabet Inc.<span class="code">GOOGL</span></span><span class="vd">观望<span class="sc">48</span><span class="chev">⌄</span></span></summary><div class="body"><h4>📰 重要信息速览</h4>
+<p><b>💭 舆情情绪</b>: 技术面出现短线强反弹，但指标进入偏热状态，市场追高意愿受风控规则约束。</p>
+<p><b>📊 业绩预期</b>: 最新财报显示季度营收达1275.77亿美元，净利润261.70亿美元，经营现金流422.90亿美元，盈利能力优异。</p>
+<p><b>🚨 风险警报</b>:</p>
+<ul>
+<li>风险点1：MA5乖离率达5.09%，突破5%安全阈值，短线超买风险高，严禁追高</li>
+<li>风险点2：均线未形成MA5&gt;MA10&gt;MA20完全多头排列，中期趋势尚待进一步确认</li>
+</ul>
+<p><b>✨ 利好催化</b>:</p>
+<ul>
+<li>利好1：单日爆发强劲买盘，大涨7.35%，突破布林带中轨</li>
+<li>利好2：基本面极其扎实，动态PE仅15.41，ROE高达44.29%，现金流充沛</li>
+</ul>
+<p><b>📢 最新动态</b>: 数据缺失，无法判断近期新闻舆情。</p>
+<h4>📌 核心结论</h4>
+<p><b>⚪ 观望</b> | 震荡</p>
+<blockquote><b>一句话决策</b>: 单日大涨拉高后MA5乖离率达5.09%，触发风控预警，严禁追高，耐心等待缩量回踩。</blockquote>
+<p>⏰ <b>时效性</b>: 不急</p>
+<div class="tw"><table><thead><tr><th>持仓情况</th><th>操作建议</th></tr></thead><tbody>
+<tr><td>🆕 <b>空仓者</b></td><td>当前乖离率突破5%且均线未形成完全多头排列，严禁追高，耐心等待回踩MA5（280.87美元附近）确认支撑后择机参与。</td></tr>
+<tr><td>💼 <b>持仓者</b></td><td>可继续持有观察，若冲高至300美元大关阻力明显或跌破MA5，可适当分批逢高锁利。</td></tr>
+</tbody></table></div>
+<h4>📈 当日行情</h4>
+<div class="tw"><table><thead><tr><th>收盘</th><th>昨收</th><th>开盘</th><th>最高</th><th>最低</th><th>涨跌幅</th><th>涨跌额</th><th>振幅</th><th>成交量</th><th>成交额</th></tr></thead><tbody>
+<tr><td>295.16</td><td>274.96</td><td>278.46</td><td>296.00</td><td>278.30</td><td>7.35%</td><td>20.20</td><td>6.44%</td><td>7034.25 万股</td><td>N/A</td></tr>
+</tbody></table></div>
+<div class="tw"><table><thead><tr><th>当前价</th><th>量比</th><th>换手率</th><th>行情来源</th></tr></thead><tbody>
+<tr><td>295.16</td><td>N/A</td><td>N/A</td><td>降级兜底</td></tr>
+</tbody></table></div>
+<h4>📊 数据透视</h4>
+<p><b>均线排列</b>: 均线呈弱势排列，MA5&gt;MA10但均低于MA20，尚未形成标准多头排列 | 多头排列: ❌ 否 | 趋势强度: 55/100</p>
+<div class="tw"><table><thead><tr><th>价格指标</th><th>当前价</th></tr></thead><tbody>
+<tr><td>当前价</td><td>295.16</td></tr>
+<tr><td>MA5</td><td>280.87</td></tr>
+<tr><td>MA10</td><td>278.87</td></tr>
+<tr><td>MA20</td><td>283.37</td></tr>
+<tr><td>乖离率(MA5)</td><td>5.09% 危险</td></tr>
+<tr><td>支撑位</td><td>283.37</td></tr>
+<tr><td>压力位</td><td>300.0</td></tr>
+</tbody></table></div>
+<p><b>成交量</b>: 量比 1.75 (放量) | 换手率 0.0%</p>
+<p>💡 *单日成交量放大3.11倍，买盘较为积极，但短线涨幅过急导致股价严重拉离均线。*</p>
+<p><b>筹码</b>: 筹码分布未启用或数据源暂不可用，未纳入筹码判断。</p>
+<h4>🛡️ 盘中决策护栏</h4>
+<div class="tw"><table><thead><tr><th>行动窗口</th><th>当前动作</th><th>下次检查</th></tr></thead><tbody>
+<tr><td>盘后复盘</td><td>禁止追高</td><td>下一个交易日盘前/开盘</td></tr>
+</tbody></table></div>
+<p><b>观察条件</b>:</p>
+<ul>
+<li>观察明日开盘后是否出现过热后的回吐压制</li>
+<li>观察股价能否缩量企稳于MA5（280.87美元）或MA20（283.37美元）支撑之上</li>
+</ul>
+<p><b>置信度理由</b>: 当前处于盘后阶段，部分行情数据存在降级，筹码分布与舆情数据缺失，综合评估置信度为中。</p>
+<p><b>数据限制</b>:</p>
+<ul>
+<li>行情与技术数据存在部分降级与覆盖</li>
+<li>筹码分布数据不可用</li>
+<li>新闻舆情上下文缺失</li>
+<li>quote: fallback</li>
+<li>technical: partial</li>
+</ul>
+<h4>🎯 作战计划</h4>
+<p><b>📍 操作点位</b></p>
+<div class="tw"><table><thead><tr><th>操作点位</th><th>当前价</th></tr></thead><tbody>
+<tr><td>🎯 理想买入点</td><td>280.87美元（MA5附近缩量企稳）</td></tr>
+<tr><td>🔵 次优买入点</td><td>283.37美元（MA20支撑位附近）</td></tr>
+<tr><td>🛑 止损位</td><td>269.63美元（跌破ATR止损位或MA20下方约5%）</td></tr>
+<tr><td>🎊 目标位</td><td>304.97美元（突破唐奇安通道上轨及前高区间）</td></tr>
+</tbody></table></div>
+<p><b>💰 仓位建议</b>: 建议仓位：0-2成</p>
+<ul>
+<li>建仓策略: 暂不建仓。待价格回调至280.87-283.37美元支撑区间且成交量明显收窄时，再分批尝试建仓1-2成。</li>
+<li>风控策略: 若收盘价回落有效跌破MA20（283.37美元），取消建仓计划，保持观望。</li>
+</ul>
+<p><b>✅ 检查清单</b></p>
+<ul>
+<li>❌ 检查项1：多头排列（MA5&gt;MA10，但均低于MA20，未满足全多头条件）</li>
+<li>❌ 检查项2：乖离率合理（MA5乖离率5.09% &gt; 5%，严禁追高！）</li>
+<li>✅ 检查项3：量能配合（单日放量大涨，5日量比1.75）</li>
+<li>✅ 检查项4：无重大利空（暂无监管处罚或业绩变脸利空）</li>
+<li>⚠️ 检查项5：筹码健康（筹码分布数据不可用，无法进行准确判断）</li>
+<li>✅ 检查项6：PE估值合理（动态PE仅15.41，估值具备吸引力）</li>
+</ul>
+<h4>🎯 信号归因分析</h4>
+<p><b>归因权重</b>:</p>
+<ul>
+<li>📈 技术指标: 17%</li>
+<li>📰 新闻舆情: 22%</li>
+<li>📊 基本面: 33%</li>
+<li>🌐 市场环境: 28%</li>
+</ul>
+<p><b>🐂 最强看多信号</b>: 单日放量强劲反弹7.35%且ROE高达44.29%</p>
+<p><b>🐻 最强看空信号</b>: MA5乖离率5.09%过高且均线未形成全多头排列</p>
+<h4>💼 财务摘要</h4>
+<div class="tw"><table><thead><tr><th>报告期</th><th>营业收入</th><th>归母净利润</th><th>经营现金流</th><th>ROE</th><th>营收同比</th><th>净利同比</th><th>毛利率</th></tr></thead><tbody>
+<tr><td>2026-09-30</td><td>1275.77 亿美元</td><td>261.70 亿美元</td><td>422.90 亿美元</td><td>44.29%</td><td>24.65%</td><td>-25.18%</td><td>60.86%</td></tr>
+</tbody></table></div>
+<h4>💵 股东回报</h4>
+<div class="tw"><table><thead><tr><th>近12月每股现金分红(税前)</th><th>近12月分红次数</th><th>TTM 股息率</th><th>最近除息日</th></tr></thead><tbody>
+<tr><td>0.8600 美元</td><td>4</td><td>0.29%</td><td>2026-09-04</td></tr>
+</tbody></table></div>
+<h4>🧩 关联板块</h4>
+<p>Communication Services / Internet Content &amp; Information</p>
+<p>*📋 数据来源：实时行情数据（包含降级标识）、日线历史数据、预计算技术指标及财报数据。*</p></div></details>
+<details class="stock"><summary><span class="nm">Broadcom Inc.<span class="code">AVGO</span></span><span class="vd">观望<span class="sc">48</span><span class="chev">⌄</span></span></summary><div class="body"><h4>📰 重要信息速览</h4>
+<p><b>💭 舆情情绪</b>: 大盘科技股反弹带动情绪回暖，但技术面阻力明显，市场仍抱持谨慎观望态度。</p>
+<p><b>📊 业绩预期</b>: 最新财报显示营业收入295.91亿美元，归母净利润130.88亿美元，ROE高达44.25%，基本面增长与盈利能力非常优异。</p>
+<p><b>🚨 风险警报</b>:</p>
+<ul>
+<li>风险点1：均线系统呈空头排列（MA5 &lt; MA10 &lt; MA20），整体中期趋势依然偏弱</li>
+<li>风险点2：收盘价（324.30美元）仍处于MA20（325.27美元）下方，直接面临技术面阻力压制</li>
+<li>风险点3：动态市盈率达41.42倍，估值处于相对偏高位置</li>
+</ul>
+<p><b>✨ 利好催化</b>:</p>
+<ul>
+<li>利好1：单日放量上涨3.83%，短线动能有所修复</li>
+<li>利好2：基本面极其优质，ROE高达44.25%，盈利与现金流充沛</li>
+</ul>
+<p><b>📢 最新动态</b>: 【最新消息】近期暂无新增重大新闻舆情，主要跟随纳斯达克及科技股整体超跌反弹。</p>
+<h4>📌 核心结论</h4>
+<p><b>⚪ 观望</b> | 震荡</p>
+<blockquote><b>一句话决策</b>: 均线呈空头排列且承压于MA20阻力，建议空仓观望，等待结构修复。</blockquote>
+<p>⏰ <b>时效性</b>: 不急</p>
+<div class="tw"><table><thead><tr><th>持仓情况</th><th>操作建议</th></tr></thead><tbody>
+<tr><td>🆕 <b>空仓者</b></td><td>暂不建仓，等待均线扭转为多头排列并有效站稳MA20（325.27美元）后再作决定。</td></tr>
+<tr><td>💼 <b>持仓者</b></td><td>若逢高反弹至MA20（325.27美元）附近受阻，建议适当减仓控制风险，防范再次探底。</td></tr>
+</tbody></table></div>
+<h4>📈 当日行情</h4>
+<div class="tw"><table><thead><tr><th>收盘</th><th>昨收</th><th>开盘</th><th>最高</th><th>最低</th><th>涨跌幅</th><th>涨跌额</th><th>振幅</th><th>成交量</th><th>成交额</th></tr></thead><tbody>
+<tr><td>324.30</td><td>312.34</td><td>323.03</td><td>329.82</td><td>318.80</td><td>3.83%</td><td>11.96</td><td>3.53%</td><td>3557.03 万股</td><td>N/A</td></tr>
+</tbody></table></div>
+<div class="tw"><table><thead><tr><th>当前价</th><th>量比</th><th>换手率</th><th>行情来源</th></tr></thead><tbody>
+<tr><td>324.30</td><td>N/A</td><td>N/A</td><td>降级兜底</td></tr>
+</tbody></table></div>
+<h4>📊 数据透视</h4>
+<p><b>均线排列</b>: 空头排列（MA5 &lt; MA10 &lt; MA20），处于超跌反弹压制区 | 多头排列: ❌ 否 | 趋势强度: 40/100</p>
+<div class="tw"><table><thead><tr><th>价格指标</th><th>当前价</th></tr></thead><tbody>
+<tr><td>当前价</td><td>324.3</td></tr>
+<tr><td>MA5</td><td>310.43</td></tr>
+<tr><td>MA10</td><td>323.22</td></tr>
+<tr><td>MA20</td><td>325.27</td></tr>
+<tr><td>乖离率(MA5)</td><td>4.47% 安全</td></tr>
+<tr><td>支撑位</td><td>310.43</td></tr>
+<tr><td>压力位</td><td>325.27</td></tr>
+</tbody></table></div>
+<p><b>成交量</b>: 量比 2.08 (放量) | 换手率 0.0%</p>
+<p>💡 *单日放量突破MA10，但上方即将面临MA20强阻力，需警惕解套盘抛压。*</p>
+<p><b>筹码</b>: 筹码分布未启用或数据源暂不可用，未纳入筹码判断。</p>
+<h4>🛡️ 盘中决策护栏</h4>
+<div class="tw"><table><thead><tr><th>行动窗口</th><th>当前动作</th><th>下次检查</th></tr></thead><tbody>
+<tr><td>盘后复盘</td><td>无盘中动作</td><td>2026-12-01 09:30:00 (EST美东交易开盘)</td></tr>
+</tbody></table></div>
+<p><b>观察条件</b>:</p>
+<ul>
+<li>观察次日开盘能否放量冲破MA20（325.27美元）压力位</li>
+<li>观察回调时MA5（310.43美元）能否提供有效支撑</li>
+</ul>
+<p><b>置信度理由</b>: 行情数据存在降级与部分叠加告警，且筹码分布与新闻数据缺失，综合置信度设为中等。</p>
+<p><b>数据限制</b>:</p>
+<ul>
+<li>行情与技术数据存在 real-time provider fallback 与 intraday overlay 告警</li>
+<li>筹码分布数据缺失，未能评估筹码集中度与获利盘占比</li>
+<li>quote: fallback</li>
+<li>technical: partial</li>
+</ul>
+<h4>🎯 作战计划</h4>
+<p><b>📍 操作点位</b></p>
+<div class="tw"><table><thead><tr><th>操作点位</th><th>当前价</th></tr></thead><tbody>
+<tr><td>🎯 理想买入点</td><td>310.43美元（回踩MA5支撑位附近企稳）</td></tr>
+<tr><td>🔵 次优买入点</td><td>300.00美元（整数关口支撑区）</td></tr>
+<tr><td>🛑 止损位</td><td>298.00美元（跌破前期低点即止损）</td></tr>
+<tr><td>🎊 目标位</td><td>335.00美元（前期密集成交区压力位）</td></tr>
+</tbody></table></div>
+<p><b>💰 仓位建议</b>: 0成</p>
+<ul>
+<li>建仓策略: 当前严禁追高建仓，须等待均线扭转为多头排列（MA5 &gt; MA10 &gt; MA20）且放量站稳MA20后分批介入。</li>
+<li>风控策略: 若已持有仓位，反弹至MA20（325.27美元）受阻时逢高减仓；下行跌破310.00美元坚决止损。</li>
+</ul>
+<p><b>✅ 检查清单</b></p>
+<ul>
+<li>❌ 检查项1：多头排列（当前MA5&lt;MA10&lt;MA20，为空头排列）</li>
+<li>✅ 检查项2：乖离率合理（偏离MA5约4.47%，处于&lt;5%安全范围）</li>
+<li>⚠️ 检查项3：量能配合（单日放量反弹，但持续性有待确认）</li>
+<li>✅ 检查项4：无重大利空（舆情平稳，暂无重大利空消息）</li>
+<li>⚠️ 检查项5：筹码健康（筹码分布数据缺失，无法直接评估）</li>
+<li>⚠️ 检查项6：PE估值合理（动态PE 41.42倍，相对偏高）</li>
+</ul>
+<h4>🎯 信号归因分析</h4>
+<p><b>归因权重</b>:</p>
+<ul>
+<li>📈 技术指标: 17%</li>
+<li>📰 新闻舆情: 22%</li>
+<li>📊 基本面: 33%</li>
+<li>🌐 市场环境: 28%</li>
+</ul>
+<p><b>🐂 最强看多信号</b>: 强劲的基本面盈利能力（ROE 44.25%）与单日放量反弹</p>
+<p><b>🐻 最强看空信号</b>: 均线系统呈空头排列且收盘价承压于MA20下方</p>
+<h4>💼 财务摘要</h4>
+<div class="tw"><table><thead><tr><th>报告期</th><th>营业收入</th><th>归母净利润</th><th>经营现金流</th><th>ROE</th><th>营收同比</th><th>净利同比</th><th>毛利率</th></tr></thead><tbody>
+<tr><td>2026-07-31</td><td>295.91 亿美元</td><td>130.88 亿美元</td><td>141.97 亿美元</td><td>44.24%</td><td>85.50%</td><td>216.14%</td><td>75.52%</td></tr>
+</tbody></table></div>
+<h4>💵 股东回报</h4>
+<div class="tw"><table><thead><tr><th>近12月每股现金分红(税前)</th><th>近12月分红次数</th><th>TTM 股息率</th><th>最近除息日</th></tr></thead><tbody>
+<tr><td>2.6000 美元</td><td>4</td><td>0.80%</td><td>2026-09-21</td></tr>
+</tbody></table></div>
+<h4>🧩 关联板块</h4>
+<p>Technology / Semiconductors</p>
+<p>*📋 数据来源：实时行情降级数据、存储日线数据、结构化财报数据*</p></div></details>
+<details class="stock"><summary><span class="nm">Uber Technologies, Inc.<span class="code">UBER</span></span><span class="vd">观望<span class="sc">44</span><span class="chev">⌄</span></span></summary><div class="body"><h4>📰 重要信息速览</h4>
+<p><b>💭 舆情情绪</b>: 基本面稳定与技术面弱势交织，资金选择暂时离场观望。</p>
+<p><b>📊 业绩预期</b>: Q3营收147.66亿美元，归母净利润5.12亿美元，基本面整体健康，但短期缺乏强烈事件利好催化技术反转。</p>
+<p><b>🚨 风险警报</b>:</p>
+<ul>
+<li>风险点1：均线呈现空头排列（MA5 &lt; MA10 &lt; MA20），坚决不参与下行趋势</li>
+<li>风险点2：价格跌破ATR移动止损线(67.72)与VWAP(67.82)，上方积压套牢盘</li>
+</ul>
+<p><b>✨ 利好催化</b>:</p>
+<ul>
+<li>利好1：2026年Q3经营现金流达26.39亿美元，基本面具备一定盈利韧性</li>
+<li>利好2：乖离率(+0.49%)处于较安全区间，暂无大幅超买风险</li>
+</ul>
+<p><b>📢 最新动态</b>: 无近期3日内有效新闻情报。</p>
+<h4>📌 核心结论</h4>
+<p><b>⚪ 观望</b> | 看空</p>
+<blockquote><b>一句话决策</b>: 均线呈现空头排列且放量下跌，技术面弱势，建议空仓观望。</blockquote>
+<p>⏰ <b>时效性</b>: 不急</p>
+<div class="tw"><table><thead><tr><th>持仓情况</th><th>操作建议</th></tr></thead><tbody>
+<tr><td>🆕 <b>空仓者</b></td><td>空仓者坚决不追买，等待均线修复为多头排列及企稳信号。</td></tr>
+<tr><td>💼 <b>持仓者</b></td><td>持仓者逢反弹至MA10/MA20压力位考虑适当减仓，防范进一步下行风险。</td></tr>
+</tbody></table></div>
+<h4>📈 当日行情</h4>
+<div class="tw"><table><thead><tr><th>收盘</th><th>昨收</th><th>开盘</th><th>最高</th><th>最低</th><th>涨跌幅</th><th>涨跌额</th><th>振幅</th><th>成交量</th><th>成交额</th></tr></thead><tbody>
+<tr><td>65.84</td><td>66.63</td><td>66.49</td><td>66.49</td><td>65.18</td><td>-1.19%</td><td>-0.79</td><td>1.97%</td><td>1949.61 万股</td><td>N/A</td></tr>
+</tbody></table></div>
+<div class="tw"><table><thead><tr><th>当前价</th><th>量比</th><th>换手率</th><th>行情来源</th></tr></thead><tbody>
+<tr><td>65.84</td><td>N/A</td><td>N/A</td><td>降级兜底</td></tr>
+</tbody></table></div>
+<h4>📊 数据透视</h4>
+<p><b>均线排列</b>: MA5(65.52) &lt; MA10(66.42) &lt; MA20(67.77)，空头排列 | 多头排列: ❌ 否 | 趋势强度: 25/100</p>
+<div class="tw"><table><thead><tr><th>价格指标</th><th>当前价</th></tr></thead><tbody>
+<tr><td>当前价</td><td>65.84</td></tr>
+<tr><td>MA5</td><td>65.52</td></tr>
+<tr><td>MA10</td><td>66.42</td></tr>
+<tr><td>MA20</td><td>67.77</td></tr>
+<tr><td>乖离率(MA5)</td><td>0.49% 安全</td></tr>
+<tr><td>支撑位</td><td>63.3</td></tr>
+<tr><td>压力位</td><td>67.77</td></tr>
+</tbody></table></div>
+<p><b>成交量</b>: 量比 None (放量) | 换手率 None%</p>
+<p>💡 *今日放量2.45倍伴随股价下跌1.19%，显示短期逢高抛压较重，多头承接力不足。*</p>
+<p><b>筹码</b>: 筹码分布未启用或数据源暂不可用，未纳入筹码判断。</p>
+<h4>🛡️ 盘中决策护栏</h4>
+<div class="tw"><table><thead><tr><th>行动窗口</th><th>当前动作</th><th>下次检查</th></tr></thead><tbody>
+<tr><td>盘后复盘</td><td>无盘中动作</td><td>2026-12-01 09:30:00 EST</td></tr>
+</tbody></table></div>
+<p><b>观察条件</b>:</p>
+<ul>
+<li>观察次日开盘能否止跌回升并收复MA10(66.42美元)</li>
+<li>关注价格触及BOLL下轨(63.31美元)附近的成交量缩量企稳情况</li>
+</ul>
+<p><b>置信度理由</b>: 行情数据降级且筹码分布与新闻情报缺失，置信度评定为中。</p>
+<p><b>数据限制</b>:</p>
+<ul>
+<li>行情与技术指标存在部分降级/降频情况</li>
+<li>筹码分布数据及近3日新闻情报缺失</li>
+<li>quote: fallback</li>
+<li>technical: partial</li>
+</ul>
+<h4>🎯 作战计划</h4>
+<p><b>📍 操作点位</b></p>
+<div class="tw"><table><thead><tr><th>操作点位</th><th>当前价</th></tr></thead><tbody>
+<tr><td>🎯 理想买入点</td><td>暂无买点（需等待有效突破并站稳MA20上方67.80美元）</td></tr>
+<tr><td>🔵 次优买入点</td><td>63.30美元（在BOLL下轨附近缩量企稳博反弹）</td></tr>
+<tr><td>🛑 止损位</td><td>63.00美元（跌破20日低点支撑坚决离场）</td></tr>
+<tr><td>🎊 目标位</td><td>67.70美元（MA20压力区）</td></tr>
+</tbody></table></div>
+<p><b>💰 仓位建议</b>: 建议仓位：0-2成</p>
+<ul>
+<li>建仓策略: 空仓者维持观望；若价格回踩63.30支撑位且出现明确缩量止跌K线，可试探性建立最高1-2成轻仓博企稳。</li>
+<li>风控策略: 一旦有效跌破63.00支撑位，严格执行清仓止损。</li>
+</ul>
+<p><b>✅ 检查清单</b></p>
+<ul>
+<li>❌ 检查项1：多头排列（当前MA5&lt;MA10&lt;MA20，不符合趋势交易买入标准）</li>
+<li>✅ 检查项2：乖离率合理（MA5乖离率0.49%，处于安全范围）</li>
+<li>❌ 检查项3：量能配合（今日放量下跌，量价背离）</li>
+<li>⚠️ 检查项4：无重大利空（新闻情报缺失，基本面尚属正常）</li>
+<li>⚠️ 检查项5：筹码健康（筹码分布数据缺失，无法判断）</li>
+<li>✅ 检查项6：PE估值合理（动态PE 38.73，符合成长型平台公司常态）</li>
+</ul>
+<h4>🎯 信号归因分析</h4>
+<p><b>归因权重</b>:</p>
+<ul>
+<li>📈 技术指标: 12%</li>
+<li>📰 新闻舆情: 24%</li>
+<li>📊 基本面: 35%</li>
+<li>🌐 市场环境: 29%</li>
+</ul>
+<p><b>🐂 最强看多信号</b>: Q3稳健财报与良好经营现金流</p>
+<p><b>🐻 最强看空信号</b>: MA5&lt;MA10&lt;MA20均线空头排列及放量下跌</p>
+<h4>💼 财务摘要</h4>
+<div class="tw"><table><thead><tr><th>报告期</th><th>营业收入</th><th>归母净利润</th><th>经营现金流</th><th>ROE</th><th>营收同比</th><th>净利同比</th><th>毛利率</th></tr></thead><tbody>
+<tr><td>2026-09-30</td><td>147.66 亿美元</td><td>5.12 亿美元</td><td>26.39 亿美元</td><td>12.33%</td><td>9.65%</td><td>-92.27%</td><td>41.44%</td></tr>
+</tbody></table></div>
+<h4>💵 股东回报</h4>
+<div class="tw"><table><thead><tr><th>近12月每股现金分红(税前)</th><th>近12月分红次数</th><th>TTM 股息率</th><th>最近除息日</th></tr></thead><tbody>
+<tr><td>0.0000 美元</td><td>0</td><td>0.00%</td><td>N/A</td></tr>
+</tbody></table></div>
+<h4>🧩 关联板块</h4>
+<p>Technology / Software - Application</p>
+<p>*📋 数据来源：降级实时行情接口、美股历史日线数据及Q3财报结构化数据*</p>
+<p>*报告生成时间：2026-12-01 03:01:36*</p>
+<p>*分析模型：gemini-3.6-flash*</p></div></details>
+<div class="ft">本页展示每只股票的完整 AI 分析，不含持仓成本、股数与账户信息。<br>工作日 18:00（北京时间）更新，此处显示最近一次分析。<br>内容由 AI 生成，仅供研究参考，不构成投资建议。</div>
+</div><script>function ta(o){document.querySelectorAll('details.stock').forEach(function(d){d.open=!!o})}</script></body></html>
