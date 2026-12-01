@@ -1,8 +1,9 @@
-"""Daily analysis list = NIX-Matrix watchlist (holdings + focus).
+"""Daily analysis list = NIX-Matrix watchlist (holdings only).
 
 Fork-only file: upstream sync does not overwrite it. The workflow calls this
 script before analysis; on any failure it prints nothing and the workflow keeps
 the repository-configured STOCK_LIST as a fallback.
+The focus group is intentionally excluded (2026-12-01).
 """
 import json
 import sys
@@ -16,7 +17,7 @@ def load():
     with urllib.request.urlopen(req, timeout=20) as resp:
         cfg = json.load(resp)
     codes = []
-    for key in ("positions", "focus"):
+    for key in ("positions",):
         for raw in (cfg.get(key) or {}):
             code = str(raw).strip().upper()
             if code and code not in codes:
