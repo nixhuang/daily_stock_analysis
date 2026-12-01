@@ -73,6 +73,92 @@ def render(md):
     close_ul()
     return "\n".join(out)
 
+SEP = re.compile(r"^\|[\s:|-]+\|\s*$")
+
+def table_rows(md, key):
+    lines = md.splitlines()
+    for i, l in enumerate(lines):
+        s = l.strip()
+        if not (s.startswith("|") and key in s and not SEP.match(s)):
+            continue
+        hdr = [c.strip() for c in s.strip("|").split("|")]
+        j = i + 1
+        if j < len(lines) and SEP.match(lines[j].strip()):
+            j += 1
+        out = []
+        while j < len(lines) and lines[j].strip().startswith("|"):
+            vals = [c.strip() for c in lines[j].strip().strip("|").split("|")]
+            out.append(dict(zip(hdr, vals)))
+            j += 1
+        return out
+    return []
+
+def first_num(s):
+    mm = re.search(r"\d+(?:\.\d+)?", s or "")
+    return mm.group(0) if mm else ""
+
+def one(md, pat, default=""):
+    mm = re.search(pat, md, re.M)
+    return mm.group(1).strip() if mm else default
+
+def brief(md):
+    def row(label, value):
+        return '<div class="bl"><span class="bk">%s</span><span class="bv">%s</span></div>' % (esc(label), esc(value)) if value else ""
+    out = []
+    decision = one(md, r"(?m)^>\s*\*\*一句话决策\*\*:\s*(.+)$")
+    if decision:
+        out.append(row("决策", re.sub(r"\*\*", "", decision)))
+    quote = table_rows(md, "涨跌幅")
+    q = quote[0] if quote else {}
+    src = (table_rows(md, "行情来源") or [{}])[0]
+    vol = one(md, r"\*\*成交量\*\*:\s*量比\s*([^\s|]+)") or src.get("量比", "")
+    turn = one(md, r"\*\*成交量\*\*:.*?换手率\s+([^\s|]+)") or src.get("换手率", "")
+    quote_bits = [x for x in ("收 " + q.get("收盘", ""), q.get("涨跌幅", ""),
+                              "量比 " + vol, "换手 " + turn,
+                              src.get("行情来源", "")) if x.strip() not in ("", "收", "量比", "换手")]
+    if quote_bits:
+        out.append(row("行情", "　".join(quote_bits)))
+    prices = {}
+    for r in table_rows(md, "操作点位"):
+        label = r.get("操作点位", "")
+        for key, short in (("理想买入点", "买"), ("次优买入点", "次"), ("止损位", "止损"), ("目标位", "目标")):
+            if key in label:
+                prices[short] = first_num(r.get("当前价", ""))
+    pv = ["%s %s" % (k, prices[k]) for k in ("买", "次", "止损", "目标") if prices.get(k)]
+    if pv:
+        out.append(row("价位", "　".join(pv)))
+    pos = one(md, r"\*\*💰 仓位建议\*\*:\s*(.+)")
+    pm = re.search(r"[\d\-]+\s*成", pos)
+    if pm:
+        out.append(row("仓位", pm.group(0)))
+    risks = [x.strip() for x in re.findall(r"(?m)^-\s*风险点\d+[：:]\s*(.+)$", md)]
+    if risks:
+        out.append(row("风险", "；".join(risks)))
+    goods = [x.strip() for x in re.findall(r"(?m)^-\s*利好\d+[：:]\s*(.+)$", md)]
+    if goods:
+        out.append(row("利好", "；".join(goods)))
+    ok = len(re.findall(r"(?m)^-\s*✅\s*检查项", md))
+    no = len(re.findall(r"(?m)^-\s*❌\s*检查项", md))
+    warn = len(re.findall(r"(?m)^-\s*⚠", md))
+    checks = []
+    if ok: checks.append("过 %d" % ok)
+    if no: checks.append("不过 %d" % no)
+    if warn: checks.append("待核 %d" % warn)
+    if checks:
+        out.append(row("清单", " · ".join(checks)))
+    conf = one(md, r"综合评估置信度为([^。\s]+)")
+    flags = []
+    if "降级" in md: flags.append("行情降级")
+    if "筹码分布数据不可用" in md or "筹码分布未启用" in md: flags.append("筹码不可用")
+    if "新闻舆情上下文缺失" in md or "无法判断近期新闻" in md: flags.append("新闻缺失")
+    if conf: flags.append("置信度" + conf)
+    if flags:
+        out.append(row("数据", " · ".join(flags)))
+    return '<div class="brief">' + "".join(out) + "</div>" if out else ""
+
+def anchor(code):
+    return re.sub(r"[^A-Z0-9]+", "-", code.upper()).strip("-")
+
 rows = []
 for idx, h in enumerate(heads):
     code = h.group(2)
@@ -82,11 +168,13 @@ for idx, h in enumerate(heads):
     if not SHOW_POINTS:
         body = re.sub(r"(?ms)^### [^\n]*作战计划.*?(?=^### |\Z)", "", body)
     verdict, score, trend = summary_map.get(code, ("", "", ""))
+    more = ('<details class="more"><summary>更多 · 完整原文</summary><div class="full">%s</div></details>'
+            % render(body))
     rows.append(
-        '<details class="stock"><summary><span class="nm">%s<span class="code">%s</span></span>'
+        '<details class="stock" id="stock-%s"><summary><span class="nm">%s<span class="code">%s</span></span>'
         '<span class="vd">%s<span class="sc">%s</span><span class="chev">⌄</span></span></summary>'
-        '<div class="body">%s</div></details>'
-        % (esc(name), esc(code), esc(verdict), esc(score), render(body)))
+        '<div class="body">%s%s</div></details>'
+        % (esc(anchor(code)), esc(name), esc(code), esc(verdict), esc(score), brief(body), more))
 
 DOC = """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><title>每日股票分析 · __DATE__</title>
@@ -108,23 +196,31 @@ details.stock summary::-webkit-details-marker{display:none}
 details[open] .chev{transform:rotate(180deg)}
 details[open] summary{border-bottom:1px solid #2c3448}
 .body{padding:6px 14px 14px}
-.body h4{font-size:15px;color:#8fb8f0;margin:16px 0 7px;padding-top:9px;border-top:1px solid #2c3448}
-.body h4:first-child{border-top:0;margin-top:8px;padding-top:0}
-.body p{margin:6px 0;font-size:14px}.body b{color:#fff;font-weight:600}
-.body ul{margin:6px 0;padding-left:20px}.body li{font-size:14px;margin:3px 0}
-.body blockquote{margin:8px 0;padding:8px 10px;background:#232a3c;border-left:3px solid #6686c6;border-radius:0 6px 6px 0;font-size:14px;color:#cfd6e6}
-.tw{overflow-x:auto;margin:8px 0}.body table{border-collapse:collapse;width:100%;min-width:470px;font-size:13px}
-.body th,.body td{border:1px solid #33405a;padding:5px 8px;text-align:left;vertical-align:top}
-.body th{background:#232a3c;color:#bfd5ff;font-weight:500;white-space:nowrap}
+.brief{font-size:13.5px;line-height:1.55}
+.bl{display:flex;gap:8px;align-items:baseline;margin:3px 0}
+.bk{flex:0 0 32px;color:#8b93a1;font-size:12.5px}
+.bv{flex:1;min-width:0;word-break:break-word}
+.more{margin-top:10px;padding-top:8px;border-top:1px solid #2c3448}
+.more summary{list-style:none;cursor:pointer;color:#8b93a1;font-size:13px}
+.more summary::-webkit-details-marker{display:none}
+.more[open] summary{color:#8fb8f0;margin-bottom:6px}
+.full h4{font-size:15px;color:#8fb8f0;margin:16px 0 7px;padding-top:9px;border-top:1px solid #2c3448}
+.full h4:first-child{border-top:0;margin-top:8px;padding-top:0}
+.full p{margin:6px 0;font-size:14px}.full b{color:#fff;font-weight:600}
+.full ul{margin:6px 0;padding-left:20px}.full li{font-size:14px;margin:3px 0}
+.full blockquote{margin:8px 0;padding:8px 10px;background:#232a3c;border-left:3px solid #6686c6;border-radius:0 6px 6px 0;font-size:14px;color:#cfd6e6}
+.tw{overflow-x:auto;margin:8px 0}.full table{border-collapse:collapse;width:100%;min-width:470px;font-size:13px}
+.full th,.full td{border:1px solid #33405a;padding:5px 8px;text-align:left;vertical-align:top}
+.full th{background:#232a3c;color:#bfd5ff;font-weight:500;white-space:nowrap}
 .ft{color:#8b93a1;font-size:13px;line-height:1.7;margin:16px 2px 30px;border-top:1px solid #2c3448;padding-top:12px}
 </style></head><body><div class="wrap">
-<div class="hd">每日股票分析</div><div class="sub">__DATE____MARKET__ · 点开股票名看完整分析</div>
+<div class="hd">每日股票分析</div><div class="sub">__DATE____MARKET__</div>
 <div class="card"><div class="big">共分析 __N__ 只</div><div class="lbl">买入 __BUY__ · 观望 __WATCH__ · 卖出 __SELL__</div></div>
-<div class="tip">↓ 点下面任意一只股票，展开看完整分析</div>
+<div class="tip">↓ 点股票名看简报，「更多」看全文</div>
 <div class="tools"><button onclick="ta(1)">全部展开</button><button onclick="ta(0)">全部收起</button></div>
 __ROWS__
 <div class="ft">本页展示每只股票的完整 AI 分析，不含持仓成本、股数与账户信息。<br>工作日早上 08:10 开始生成，约半小时后更新；此处显示最近一次分析。<br>内容由 AI 生成，仅供研究参考，不构成投资建议。</div>
-</div><script>function ta(o){document.querySelectorAll('details.stock').forEach(function(d){d.open=!!o})}document.querySelectorAll('details.stock > summary').forEach(function(s){s.addEventListener('click',function(e){e.preventDefault();var d=s.parentNode;d.open=!d.open})});</script></body></html>"""
+</div><script>function ta(o){document.querySelectorAll('details.stock').forEach(function(d){d.open=!!o})}document.querySelectorAll('details.stock > summary').forEach(function(s){s.addEventListener('click',function(e){e.preventDefault();var d=s.parentNode;d.open=!d.open})});(function(){var h=decodeURIComponent(location.hash.replace(/^#/,''));if(!h)return;var n=function(x){return x.toUpperCase().replace(/[^A-Z0-9]+/g,'-')};var w=n(h.replace(/^stock-/,''));document.querySelectorAll('details.stock').forEach(function(d){if(n(d.id.replace(/^stock-/,''))===w){d.open=true;d.scrollIntoView({block:'start'})}})})();</script></body></html>"""
 
 doc = (DOC.replace("__DATE__", esc(date))
           .replace("__MARKET__", (" · " + esc(market)) if market else "")
