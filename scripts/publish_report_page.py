@@ -1,4 +1,4 @@
-import glob, os, re, html
+import glob, os, re, html, datetime
 
 files = glob.glob("artifacts/**/report_*.md", recursive=True)
 if not files:
@@ -8,6 +8,15 @@ text = open(path, encoding="utf-8").read()
 head = re.split(r"\n-{3,}\n", text, 1)[0]
 m = re.search(r"(20\d{2})(\d{2})(\d{2})", os.path.basename(path))
 date = "%s-%s-%s" % (m.group(1), m.group(2), m.group(3)) if m else "今日"
+# 2026-12-01：看板「AI报告」旁要标出这份早报评的是哪天收盘的行情。
+# 北京早上跑 = 美东前一天盘后，所以收盘日是报告日减一天；撞上周末回退到最近周五。
+# 只按周末回退，美国节假日不做历法判断（数据源本身也可能滞后，宁可显示最近交易日）。
+close = ""
+if m:
+    us = datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3))) - datetime.timedelta(days=1)
+    while us.weekday() >= 5:
+        us -= datetime.timedelta(days=1)
+    close = us.strftime("%m-%d")
 mt = re.search(r"市场状态：(.+)", head)
 market = mt.group(1).strip() if mt else ""
 st = re.search(r"共分析\s*\*\*(\d+)\*\*.*?买入:(\d+).*?观望:(\d+).*?卖出:(\d+)", head)
@@ -212,13 +221,14 @@ details[open] summary{border-bottom:1px solid #2c3448}
 .full th{background:#232a3c;color:#bfd5ff;font-weight:500;white-space:nowrap}
 .ft{color:#8b93a1;font-size:13px;line-height:1.7;margin:16px 2px 30px;border-top:1px solid #2c3448;padding-top:12px}
 </style></head><body><div class="wrap">
-<div class="topline"><div class="hd">每日股票分析</div><div class="dt">__DATE____MARKET__</div></div>
+<div class="topline"><div class="hd">每日股票分析</div><div class="dt" data-close="__CLOSE__">__DATE____MARKET__</div></div>
 <div class="counts">共 <b>__N__</b> 只<span class="sp">·</span>买入 <b>__BUY__</b><span class="sp">·</span>观望 <b>__WATCH__</b><span class="sp">·</span>卖出 <b>__SELL__</b></div>
 __ROWS__
-<div class="ft">本页展示每只股票的完整 AI 分析，不含持仓成本、股数与账户信息。<br>工作日早上 08:10 开始生成，约半小时后更新；此处显示最近一次分析。<br>内容由 AI 生成，仅供研究参考，不构成投资建议。</div>
+<div class="ft">本页展示每只股票的完整 AI 分析，不含持仓成本、股数与账户信息。<br>工作日早上 07:15 开始生成，约一小时内更新；此处显示最近一次分析。<br>内容由 AI 生成，仅供研究参考，不构成投资建议。</div>
 </div><script>function closeothers(d){document.querySelectorAll('details.stock').forEach(function(x){if(x!==d)x.open=false})}document.querySelectorAll('details.stock > summary').forEach(function(s){s.addEventListener('click',function(e){e.preventDefault();var d=s.parentNode,y=d.getBoundingClientRect().top;if(!d.open)closeothers(d);d.open=!d.open;window.scrollBy(0,d.getBoundingClientRect().top-y)})});(function(){var h=decodeURIComponent(location.hash.replace(/^#/,''));if(!h)return;var n=function(x){return x.toUpperCase().replace(/[^A-Z0-9]+/g,'-')};var w=n(h.replace(/^stock-/,''));document.querySelectorAll('details.stock').forEach(function(d){if(n(d.id.replace(/^stock-/,''))===w){closeothers(d);d.open=true;d.scrollIntoView({block:'start'})}})})();</script></body></html>"""
 
 doc = (DOC.replace("__DATE__", esc(date))
+          .replace("__CLOSE__", esc(close))
           .replace("__MARKET__", (" · " + esc(market)) if market else "")
           .replace("__N__", esc(str(counts[0]))).replace("__BUY__", esc(str(counts[1])))
           .replace("__WATCH__", esc(str(counts[2]))).replace("__SELL__", esc(str(counts[3])))
