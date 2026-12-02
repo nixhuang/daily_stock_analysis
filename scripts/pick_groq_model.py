@@ -10,7 +10,7 @@ import sys
 import urllib.request
 
 BAD = ("whisper", "tts", "guard", "embed", "playai", "distil", "rerank", "speech")
-PREFER = ("llama", "gpt-oss", "qwen", "kimi", "glm", "deepseek", "mistral")
+PREFER = ("instant", "8b", "20b", "gpt-oss-20b", "llama-3.1", "qwen3-8b", "gpt-oss", "llama", "qwen", "kimi")
 
 
 def main():
@@ -32,6 +32,7 @@ def main():
     pick = pref[0] if pref else (ids[0] if ids else "")
     if not pick:
         return 1
+    print("|".join(ids[:12]), file=sys.stderr)
     print(pick)
     return 0
 
