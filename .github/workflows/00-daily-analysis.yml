@@ -502,12 +502,12 @@ jobs:
             export STOCK_LIST="600519"
           fi
 
-          # 与 NIX-Matrix 看板名单打通：每天只读看板公开的「持仓」组（重点分组不生成 AI 报告），
+          # 与 NIX-Matrix 看板名单打通：每天读看板公开的「持仓 + 重点」组（2026-12-02 起重点组也出报告），
           # 读不到就沿用仓库里配置的清单（fork 自有脚本，上游同步不会覆盖脚本本身）。
           MATRIX_LIST="$(python scripts/matrix_watchlist.py 2>/dev/null || true)"
           if [ -n "$MATRIX_LIST" ]; then
             export STOCK_LIST="$MATRIX_LIST"
-            echo "📊 名单来源: NIX-Matrix 看板（持仓）"
+            echo "📊 名单来源: NIX-Matrix 看板（持仓 + 重点）"
           else
             echo "⚠️ 看板名单读取失败，沿用仓库配置的清单"
           fi
