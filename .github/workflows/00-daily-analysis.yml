@@ -1,11 +1,10 @@
 name: 每日股票分析
 
 on:
-  # 定时触发 - 北京时间工作日 07:15 (UTC 前一日 23:15)
-  schedule:
-    - cron: '15 23 * * 0-4'     # UTC 周日至周四 23:15 = 北京时间周一至周五 07:15
-  
-  # 手动触发
+  # 2026-12-02 用户：不再按固定钟点跑。等 NIX-Matrix 首页抓数成功、产物提交到 main 后，
+  # 由 market-monitor/.github/workflows/daily.yml 的 notify-ai 派发本工作流。
+  # 这样 AI 报告读到的是当天刚更新的首页灯色，而不是前一天的旧数据。
+  # GitHub 页面上的 Run workflow 仍可手动补跑。
   workflow_dispatch:
     inputs:
       mode:
