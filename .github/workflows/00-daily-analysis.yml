@@ -7,6 +7,11 @@ on:
   # GitHub 页面上的 Run workflow 仍可手动补跑。
   # 叫醒走仓库级 repository_dispatch：daily 是 fork，GitHub 不允许对它调
   # /actions/workflows/.../dispatches（固定回 422），但 /dispatches 与网页手动运行都正常。
+  # fork 仓库的 API dispatch 不可用（422），repository_dispatch 收得到但不创建运行；
+  # 只有 push 事件稳定。首页抓数完成后更新下面这个信号文件，等于「叫醒」。
+  push:
+    branches: [main]
+    paths: ['triggers/matrix-ready.txt']
   repository_dispatch:
     types: [matrix-ready]
   workflow_dispatch:
