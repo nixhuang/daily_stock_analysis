@@ -1,7 +1,7 @@
-"""Daily analysis list = NIX-Matrix 持仓 + 重点里，当天有红/黄灯预警的股票。
+"""Daily analysis list = NIX-Matrix 持仓 + 重点里，当天有红/黄/紫灯预警的股票。
 
 用户口径（2026-12-02）：
-  - 只出红/黄灯股票的 AI 报告；紫灯（目标空间）不算；
+  - 只出红/黄/紫灯股票的 AI 报告（紫灯＝目标空间提示，也算有动静）；
   - 某天一只红/黄灯都没有 -> 输出空串，调用方不跑分析、不出报告；
   - 读不到看板数据 -> 退出码 1，调用方沿用仓库原配置（宁可多出，不要漏出）。
 
@@ -52,7 +52,7 @@ def load(kind):
     for bucket in (status.get("signal_members") or {}).values():
         if not isinstance(bucket, dict):
             continue
-        for level in ("red", "yellow"):
+        for level in ("red", "yellow", "purple"):
             for item in bucket.get(level) or []:
                 if isinstance(item, dict) and item.get("symbol"):
                     active.add(norm(item["symbol"]))
