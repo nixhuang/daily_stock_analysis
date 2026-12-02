@@ -659,6 +659,27 @@ jobs:
             python scripts/merge_reports.py "$PART_GEMINI" "$LATEST" /tmp/report_merged.md
             mv /tmp/report_merged.md "$LATEST"
           fi
+
+          # 自愈：任何一趟因配额/模型/网络漏掉股票，用 Groq 补跑一次再合并（按代码去重，不会重复出卡片）。
+          WANT_ALL="$(python scripts/matrix_watchlist.py 2>/dev/null || true)"
+          if [ -n "$WANT_ALL" ] && [ -n "$GROQ_MODEL" ]; then
+            LATEST="$(ls -t reports/report_*.md | head -1)"
+            MISSING="$(WANT_LIST="$WANT_ALL" REPORT_PATH="$LATEST" python scripts/missing_stocks.py 2>/dev/null || true)"
+            if [ -n "$MISSING" ]; then
+              echo "🔧 补跑未生成的股票 → Groq: $MISSING"
+              cp "$LATEST" /tmp/report_before_fix.md
+              export STOCK_LIST="$MISSING"
+              unset GEMINI_API_KEY GEMINI_API_KEYS LLM_CHANNELS LITELLM_FALLBACK_MODELS
+              export GROQ_API_KEY="$GROQ_KEY_SAVED"
+              export LITELLM_MODEL="groq/$GROQ_MODEL"
+              python main.py --no-market-review $FORCE_RUN_ARG
+              NEWEST="$(ls -t reports/report_*.md | head -1)"
+              python scripts/merge_reports.py /tmp/report_before_fix.md "$NEWEST" /tmp/report_fixed.md
+              mv /tmp/report_fixed.md "$NEWEST"
+            else
+              echo "✅ 当日名单全部已生成报告"
+            fi
+          fi
       
       - name: 上传分析报告
         uses: actions/upload-artifact@v6
