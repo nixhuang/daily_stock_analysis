@@ -126,6 +126,7 @@ jobs:
 
           # Gemini AI（主选）
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || secrets.GEMINI_MODEL || 'gemini-3.6-flash' }}
           GEMINI_MODEL_FALLBACK: ${{ vars.GEMINI_MODEL_FALLBACK || secrets.GEMINI_MODEL_FALLBACK || 'gemini-3.5-flash-lite' }}
@@ -502,14 +503,24 @@ jobs:
             export STOCK_LIST="600519"
           fi
 
-          # 与 NIX-Matrix 看板名单打通：每天读看板公开的「持仓 + 重点」组（2026-12-02 起重点组也出报告），
-          # 读不到就沿用仓库里配置的清单（fork 自有脚本，上游同步不会覆盖脚本本身）。
-          MATRIX_LIST="$(python scripts/matrix_watchlist.py 2>/dev/null || true)"
-          if [ -n "$MATRIX_LIST" ]; then
-            export STOCK_LIST="$MATRIX_LIST"
-            echo "📊 名单来源: NIX-Matrix 看板（持仓 + 重点）"
-          else
+          # 与 NIX-Matrix 看板联动：只分析当天有红/黄灯预警的持仓与重点股（2026-12-02 用户口径）。
+          # 退出码 0 且输出为空 = 今天全绿，按约定不出报告；退出码非 0 = 读不到看板，沿用仓库清单兜底。
+          set +e
+          MATRIX_LIST="$(python scripts/matrix_watchlist.py 2>/dev/null)"
+          MATRIX_RC=$?
+          set -e
+          if [ "$MATRIX_RC" -ne 0 ]; then
             echo "⚠️ 看板名单读取失败，沿用仓库配置的清单"
+          elif [ -z "$MATRIX_LIST" ]; then
+            echo "🌙 今日看板没有红/黄灯异动，按约定不出 AI 报告"
+            mkdir -p reports
+            printf '# 🎯 %s 决策仪表盘\n\n> 共分析 **0** 只股票 | 🟢买入:0 🟡观望:0 🔴卖出:0\n市场状态：美股 · 盘后\n\n## 📊 分析结果摘要\n' "$(date +%Y-%m-%d)" > "reports/report_$(date +%Y%m%d).md"
+            echo "📊 自选股: （今日无）"
+            exit 0
+          else
+            export STOCK_LIST="$MATRIX_LIST"
+            echo "📊 名单来源: NIX-Matrix 看板（仅红/黄灯）"
+            echo "📊 自选股: $STOCK_LIST"
           fi
 
           # 处理 LITELLM YAML 配置文件
@@ -612,13 +623,35 @@ jobs:
             echo "⚡ 已启用强制运行模式（跳过交易日检查）"
           fi
 
-          # 执行分析
-          if [ "$MODE" = "market-only" ]; then
-            python main.py --market-review $FORCE_RUN_ARG
-          elif [ "$MODE" = "stocks-only" ]; then
+          # 两趟分流：长持仓 → Gemini，短持仓 + 重点组 → Groq；两份结果合并成一份报告页。
+          GROQ_KEY_SAVED="${GROQ_API_KEY:-}"
+          LIST_GEMINI="$(python scripts/matrix_watchlist.py gemini 2>/dev/null || true)"
+          LIST_GROQ="$(python scripts/matrix_watchlist.py groq 2>/dev/null || true)"
+          echo "🤖 长持仓 → Gemini: ${LIST_GEMINI:-（今日无）}"
+          echo "🤖 短持仓/重点 → Groq: ${LIST_GROQ:-（今日无）}"
+          PART_GEMINI=""
+          RAN=0
+          if [ -n "$LIST_GEMINI" ]; then
+            export STOCK_LIST="$LIST_GEMINI"
+            unset LITELLM_MODEL LITELLM_FALLBACK_MODELS LLM_CHANNELS GROQ_API_KEY
             python main.py --no-market-review $FORCE_RUN_ARG
-          else
-            python main.py $FORCE_RUN_ARG
+            PART_GEMINI="/tmp/report_gemini_$(date +%Y%m%d).md"
+            cp "$(ls -t reports/report_*.md | head -1)" "$PART_GEMINI"
+            RAN=$((RAN+1))
+          fi
+          if [ -n "$LIST_GROQ" ]; then
+            export STOCK_LIST="$LIST_GROQ"
+            unset GEMINI_API_KEY GEMINI_API_KEYS LLM_CHANNELS
+            export GROQ_API_KEY="$GROQ_KEY_SAVED"
+            export LITELLM_MODEL="groq/llama-3.3-70b-versatile"
+            export LITELLM_FALLBACK_MODELS="groq/openai/gpt-oss-120b"
+            python main.py --no-market-review $FORCE_RUN_ARG
+            RAN=$((RAN+1))
+          fi
+          if [ "$RAN" -eq 2 ] && [ -n "$PART_GEMINI" ]; then
+            LATEST="$(ls -t reports/report_*.md | head -1)"
+            python scripts/merge_reports.py "$PART_GEMINI" "$LATEST" /tmp/report_merged.md
+            mv /tmp/report_merged.md "$LATEST"
           fi
       
       - name: 上传分析报告
