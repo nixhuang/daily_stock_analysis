@@ -1,14 +1,15 @@
 """Daily analysis list = NIX-Matrix 持仓 + 重点里，当天有红/黄/紫灯预警的股票。
 
 用户口径（2026-12-02）：
-  - 只出红/黄/紫灯股票的 AI 报告（紫灯＝目标空间提示，也算有动静）；
-  - 某天一只红/黄灯都没有 -> 输出空串，调用方不跑分析、不出报告；
+  - 出红/黄/紫灯股票的 AI 报告（紫灯＝目标空间提示，也算有动静）；
+  - 统计表「白灯」名单里的股票也算有动静（2026-12-02 用户补充）；
+  - 某天一只红/黄/紫/白灯都没有 -> 输出空串，调用方不跑分析、不出报告；
   - 读不到看板数据 -> 退出码 1，调用方沿用仓库原配置（宁可多出，不要漏出）。
 
 用法：
-  python scripts/matrix_watchlist.py           -> 全部红/黄灯股票
-  python scripts/matrix_watchlist.py gemini    -> 长持仓中的红/黄灯股票
-  python scripts/matrix_watchlist.py groq      -> 短持仓 + 重点组中的红/黄灯股票
+  python scripts/matrix_watchlist.py           -> 全部红/黄/紫/白灯股票
+  python scripts/matrix_watchlist.py gemini    -> 长持仓中的红/黄/紫/白灯股票
+  python scripts/matrix_watchlist.py groq      -> 短持仓 + 重点组中的红/黄/紫/白灯股票
 """
 import json
 import sys
@@ -56,6 +57,17 @@ def load(kind):
             for item in bucket.get(level) or []:
                 if isinstance(item, dict) and item.get("symbol"):
                     active.add(norm(item["symbol"]))
+
+    # 统计表「白灯」名单：与首页 monitor_render._gray_by_kind 同源，
+    # 只认 rsi / boll / boll_rsi 三类条目；个股自身灯级可能是绿，但进了白灯格就算有动静。
+    for row in (status.get("text_only") or []):
+        if not isinstance(row, dict):
+            continue
+        if str(row.get("kind") or "") not in ("rsi", "boll", "boll_rsi"):
+            continue
+        sym = row.get("symbol")
+        if isinstance(sym, str) and sym.strip():
+            active.add(norm(sym))
 
     codes = []
     for code in wanted:
