@@ -1,42 +1,57 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><title>每日股票分析 · 2026-12-02</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><title>每日股票分析 · 12-01 · 美股 · 盘后</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#12151c;color:#e6e9f0;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:16px}
+*{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}   /* 2026-12-01 用户：页面不许横向滚动 */
+body{margin:0;background:#12151c;color:#e6e9f0;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:16px}
 .wrap{max-width:720px;margin:0 auto}
 .topline{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 0 10px}
-.hd{font-size:20px;font-weight:600;margin:0}.dt{color:#8b93a1;font-size:13.5px}
+.hd{font-size:20px;font-weight:600;margin:0}.dt{color:#8b93a1;font-size:14px}
 .counts{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;background:#1b2030;border:1px solid #3a4662;border-radius:10px;padding:9px 14px;margin:0 0 12px;font-size:16px;color:#cfd6e6}
 .counts b{font-size:19px;font-weight:600;color:#bfd5ff;margin:0 2px}.counts .sp{color:#4c566b}
 details.stock{background:#1b2030;border:1px solid #2c3448;border-radius:10px;margin-bottom:9px;overflow:hidden}
-details.stock summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px}
+/* 横条框高度锁死 50px（＝原 12px×2 内距 + 15px×1.65 行高）；字号加大靠固定 height + 居中，不撑高。 */
+details.stock summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;height:50px;box-sizing:border-box;padding:0 14px}
 details.stock summary::-webkit-details-marker{display:none}
-.nm{font-size:15px;font-weight:500}.code{color:#8b93a1;font-size:13px;font-weight:400;margin-left:7px}
-.vd{font-size:14px;white-space:nowrap;color:#f0c674}.sc{color:#bfd5ff;margin-left:9px}
+/* 参考首页手机档：代码 17px 加粗、备注名 14.5px 常规；右侧结论/分数 17px。 */
+.nm{display:flex;align-items:baseline;gap:7px;min-width:0;font-size:17px;font-weight:600;line-height:1.2}
+.nm .cd{white-space:nowrap}
+.nm .nn{font-size:14.5px;font-weight:400;color:#aeb6c6;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vd{font-size:17px;white-space:nowrap;color:#f0c674;line-height:1.2}.sc{color:#bfd5ff;margin-left:9px}
 .chev{display:inline-block;margin-left:9px;color:#8b93a1;transition:transform .18s}
 details[open] .chev{transform:rotate(180deg)}
 details[open] summary{border-bottom:1px solid #2c3448}
 .body{padding:6px 14px 14px}
-.brief{font-size:13.5px;line-height:1.55}
-.bl{display:flex;gap:8px;align-items:baseline;margin:3px 0}
-.bk{flex:0 0 32px;color:#8b93a1;font-size:12.5px}
+/* 个股报告文字加大、行距紧凑：正文 15.5px / 1.35，原 13.5px / 1.55。 */
+.brief{font-size:15.5px;line-height:1.35}
+.bl{display:flex;gap:8px;align-items:baseline;margin:2px 0}
+/* 2026-12-02 精简层图标：左列统一 50px（图标槽 16 + 间距 3 + 两字标签 27），
+   没配图标的行也留同一个空槽，八行标签与右侧文字仍逐行对齐。 */
+.bk{flex:0 0 50px;color:#8b93a1;font-size:13.5px;white-space:nowrap}
+.bi{display:inline-block;width:19px;font-style:normal;font-size:14px;line-height:1}
 .bv{flex:1;min-width:0;word-break:break-word}
 .more{margin-top:10px;padding-top:8px;border-top:1px solid #2c3448}
-.more summary{list-style:none;cursor:pointer;color:#8b93a1;font-size:13px}
+.more summary{list-style:none;cursor:pointer;color:#8b93a1;font-size:14px}
 .more summary::-webkit-details-marker{display:none}
 .more[open] summary{color:#8fb8f0;margin-bottom:6px}
-.full h4{font-size:15px;color:#8fb8f0;margin:16px 0 7px;padding-top:9px;border-top:1px solid #2c3448}
+.full h4{font-size:16px;color:#8fb8f0;margin:14px 0 6px;padding-top:8px;border-top:1px solid #2c3448}
 .full h4:first-child{border-top:0;margin-top:8px;padding-top:0}
-.full p{margin:6px 0;font-size:14px}.full b{color:#fff;font-weight:600}
-.full ul{margin:6px 0;padding-left:20px}.full li{font-size:14px;margin:3px 0}
-.full blockquote{margin:8px 0;padding:8px 10px;background:#232a3c;border-left:3px solid #6686c6;border-radius:0 6px 6px 0;font-size:14px;color:#cfd6e6}
-.tw{overflow-x:auto;margin:8px 0}.full table{border-collapse:collapse;width:100%;min-width:470px;font-size:13px}
-.full th,.full td{border:1px solid #33405a;padding:5px 8px;text-align:left;vertical-align:top}
-.full th{background:#232a3c;color:#bfd5ff;font-weight:500;white-space:nowrap}
-.ft{color:#8b93a1;font-size:13px;line-height:1.7;margin:16px 2px 30px;border-top:1px solid #2c3448;padding-top:12px}
+.full p{margin:4px 0;font-size:15.5px;line-height:1.4}.full b{color:#fff;font-weight:600}
+.full ul{margin:4px 0;padding-left:20px}.full li{font-size:15.5px;margin:2px 0;line-height:1.4}
+.full blockquote{margin:6px 0;padding:7px 10px;background:#232a3c;border-left:3px solid #6686c6;border-radius:0 6px 6px 0;font-size:15.5px;line-height:1.4;color:#cfd6e6}
+/* 宽表（当日行情 10 栏、财报 8 栏）拆成 5 列 × 2 排键值网格，不再靠横向滚动。 */
+.kvs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0}
+.kv{background:#232a3c;border:1px solid #33405a;border-radius:6px;padding:5px 6px;min-width:0}
+.kv b{display:block;color:#8b93a1;font-size:12.5px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kv span{display:block;font-size:14.5px;color:#e6e9f0;line-height:1.3;word-break:break-word}
+.tw{margin:8px 0}.full table{border-collapse:collapse;width:100%;min-width:0;table-layout:fixed;font-size:14px}
+.full th,.full td{border:1px solid #33405a;padding:5px 7px;text-align:left;vertical-align:top;word-break:break-word;overflow-wrap:anywhere}
+.full th{background:#232a3c;color:#bfd5ff;font-weight:500}
+.ft{color:#8b93a1;font-size:13px;line-height:1.6;margin:16px 2px 30px;border-top:1px solid #2c3448;padding-top:12px}
 </style></head><body><div class="wrap">
-<div class="topline"><div class="hd">每日股票分析</div><div class="dt" data-close="12-01">2026-12-02 · 美股 · 盘后</div></div>
+<div class="topline"><div class="hd">每日股票分析</div><div class="dt" data-close="12-01">12-01 · 美股 · 盘后</div></div>
 <div class="counts">共 <b>17</b> 只<span class="sp">·</span>买入 <b>0</b><span class="sp">·</span>观望 <b>17</b><span class="sp">·</span>卖出 <b>0</b></div>
-<details class="stock" id="stock-LMT"><summary><span class="nm">Lockheed Martin Corporation<span class="code">LMT</span></span><span class="vd">观望<span class="sc">62</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk">决策</span><span class="bv">MA5短期支撑有效但多头排列尚未全成型，建议空仓者观望、持仓者设好止损守位。</span></div><div class="bl"><span class="bk">行情</span><span class="bv">收 599.25　-1.87%　量比 1.03　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk">价位</span><span class="bv">买 597.50　次 588.84　止损 584.80　目标 623.89</span></div><div class="bl"><span class="bk">仓位</span><span class="bv">0-2成</span></div><div class="bl"><span class="bk">风险</span><span class="bv">MA10仍低于MA20，均线多头形态尚未完全确立，谨防再次下探震荡；ATR止损已被穿透（611.27美元），短期价格波动加剧</span></div><div class="bl"><span class="bk">利好</span><span class="bv">股价贴近MA5运行（乖离率+0.29%），获得短期均线有效支撑；基本面表现扎实，ROE高达80.19%，TTM股息率达2.33%，具备较强的防御属性</span></div><div class="bl"><span class="bk">清单</span><span class="bv">过 3 · 待核 3</span></div><div class="bl"><span class="bk">数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
+<details class="stock" id="stock-LMT"><summary><span class="nm"><span class="cd">LMT</span><span class="nn">洛克希德马丁</span></span><span class="vd">观望<span class="sc">62</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🎯</i>决策</span><span class="bv">MA5短期支撑有效但多头排列尚未全成型，建议空仓者观望、持仓者设好止损守位。</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>行情</span><span class="bv">收 599.25　-1.87%　量比 1.03　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">📍</i>操作</span><span class="bv">买 597.50　次 588.84　止损 584.80　目标 623.89</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>仓位</span><span class="bv">0-2成</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🚨</i>风险</span><span class="bv">MA10仍低于MA20，均线多头形态尚未完全确立，谨防再次下探震荡；ATR止损已被穿透（611.27美元），短期价格波动加剧</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">✨</i>利好</span><span class="bv">股价贴近MA5运行（乖离率+0.29%），获得短期均线有效支撑；基本面表现扎实，ROE高达80.19%，TTM股息率达2.33%，具备较强的防御属性</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>清单</span><span class="bv">过 3 · 待核 3</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
 <p><b>💭 舆情情绪</b>: 技术面处于底部反弹后的蓄势整理阶段，消息面较为平静，市场表现为中性观望情绪。</p>
 <p><b>📊 业绩预期</b>: 根据2026-09-30财报数据，季度营收达207.11亿美元，归母净利润18.45亿美元，经营现金流34.38亿美元，整体盈利与现金流状况充沛良好。</p>
 <p><b>🚨 风险警报</b>:</p>
@@ -59,9 +74,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <tr><td>💼 <b>持仓者</b></td><td>持仓者若持仓成本在MA20以下可继续持有，建议将MA20（588.84美元）设定为风控止损线。</td></tr>
 </tbody></table></div>
 <h4>📈 当日行情</h4>
-<div class="tw"><table><thead><tr><th>收盘</th><th>昨收</th><th>开盘</th><th>最高</th><th>最低</th><th>涨跌幅</th><th>涨跌额</th><th>振幅</th><th>成交量</th><th>成交额</th></tr></thead><tbody>
-<tr><td>599.25</td><td>607.05</td><td>609.00</td><td>614.00</td><td>593.15</td><td>-1.87%</td><td>-7.80</td><td>3.43%</td><td>140.74 万股</td><td>N/A</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>收盘</b><span>599.25</span></div><div class="kv"><b>昨收</b><span>607.05</span></div><div class="kv"><b>开盘</b><span>609.00</span></div><div class="kv"><b>最高</b><span>614.00</span></div><div class="kv"><b>最低</b><span>593.15</span></div><div class="kv"><b>涨跌幅</b><span>-1.87%</span></div><div class="kv"><b>涨跌额</b><span>-7.80</span></div><div class="kv"><b>振幅</b><span>3.43%</span></div><div class="kv"><b>成交量</b><span>140.74 万股</span></div><div class="kv"><b>成交额</b><span>N/A</span></div></div>
 <div class="tw"><table><thead><tr><th>当前价</th><th>量比</th><th>换手率</th><th>行情来源</th></tr></thead><tbody>
 <tr><td>599.25</td><td>N/A</td><td>N/A</td><td>降级兜底</td></tr>
 </tbody></table></div>
@@ -130,9 +143,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <p><b>🐂 最强看多信号</b>: 股价支撑于MA5之上且缩量回调</p>
 <p><b>🐻 最强看空信号</b>: MA10仍低于MA20未形成完全多头排列</p>
 <h4>💼 财务摘要</h4>
-<div class="tw"><table><thead><tr><th>报告期</th><th>营业收入</th><th>归母净利润</th><th>经营现金流</th><th>ROE</th><th>营收同比</th><th>净利同比</th><th>毛利率</th></tr></thead><tbody>
-<tr><td>2026-09-30</td><td>207.11 亿美元</td><td>18.45 亿美元</td><td>34.38 亿美元</td><td>80.19%</td><td>11.30%</td><td>13.96%</td><td>11.73%</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>报告期</b><span>2026-09-30</span></div><div class="kv"><b>营业收入</b><span>207.11 亿美元</span></div><div class="kv"><b>归母净利润</b><span>18.45 亿美元</span></div><div class="kv"><b>经营现金流</b><span>34.38 亿美元</span></div><div class="kv"><b>ROE</b><span>80.19%</span></div><div class="kv"><b>营收同比</b><span>11.30%</span></div><div class="kv"><b>净利同比</b><span>13.96%</span></div><div class="kv"><b>毛利率</b><span>11.73%</span></div></div>
 <h4>💵 股东回报</h4>
 <div class="tw"><table><thead><tr><th>近12月每股现金分红(税前)</th><th>近12月分红次数</th><th>TTM 股息率</th><th>最近除息日</th></tr></thead><tbody>
 <tr><td>13.9500 美元</td><td>4</td><td>2.33%</td><td>2026-12-01</td></tr>
@@ -140,7 +151,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <h4>🧩 关联板块</h4>
 <p>Industrials / Aerospace &amp; Defense</p>
 <p>*📋 数据来源：美股行情数据、结构化财务报告及技术指标预计算*</p></div></details></div></details>
-<details class="stock" id="stock-SPYM"><summary><span class="nm">State Street SPDR Portfolio S&amp;P<span class="code">SPYM</span></span><span class="vd">持有<span class="sc">59</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk">决策</span><span class="bv">持有观察：市场资金流服务暂不支持，买入结论缺少资金面确认，先按观察处理。</span></div><div class="bl"><span class="bk">行情</span><span class="bv">收 87.00　0.99%　量比 0.86　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk">价位</span><span class="bv">买 85.58　次 85.06　止损 86.69　目标 90.96</span></div><div class="bl"><span class="bk">仓位</span><span class="bv">3-4成</span></div><div class="bl"><span class="bk">清单</span><span class="bv">过 4 · 待核 2</span></div><div class="bl"><span class="bk">数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
+<details class="stock" id="stock-SPYM"><summary><span class="nm"><span class="cd">SPYM</span><span class="nn">标普ETF</span></span><span class="vd">持有<span class="sc">59</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🎯</i>决策</span><span class="bv">持有观察：市场资金流服务暂不支持，买入结论缺少资金面确认，先按观察处理。</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>行情</span><span class="bv">收 87.00　0.99%　量比 0.86　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">📍</i>操作</span><span class="bv">买 85.58　次 85.06　止损 86.69　目标 90.96</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>仓位</span><span class="bv">3-4成</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🚨</i>风险</span><span class="bv">ADX显示空头主导方向，中期趋势仍需警惕震荡反复</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">✨</i>利好</span><span class="bv">乖离率处于安全范围内，短期受MA5支撑向上</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>清单</span><span class="bv">过 4 · 待核 2</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
 <p><b>💭 舆情情绪</b>: 技术面处于震荡整理阶段，舆情情绪平稳</p>
 <p><b>📊 业绩预期</b>: 数据缺失，无法判断</p>
 <p><b>🚨 风险警报</b>:</p>
@@ -161,9 +172,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <tr><td>💼 <b>持仓者</b></td><td>持仓以关键支撑为风控线，资金流恢复前控制仓位。</td></tr>
 </tbody></table></div>
 <h4>📈 当日行情</h4>
-<div class="tw"><table><thead><tr><th>收盘</th><th>昨收</th><th>开盘</th><th>最高</th><th>最低</th><th>涨跌幅</th><th>涨跌额</th><th>振幅</th><th>成交量</th><th>成交额</th></tr></thead><tbody>
-<tr><td>87.00</td><td>86.15</td><td>86.58</td><td>87.13</td><td>86.33</td><td>0.99%</td><td>0.85</td><td>0.93%</td><td>1664.68 万股</td><td>N/A</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>收盘</b><span>87.00</span></div><div class="kv"><b>昨收</b><span>86.15</span></div><div class="kv"><b>开盘</b><span>86.58</span></div><div class="kv"><b>最高</b><span>87.13</span></div><div class="kv"><b>最低</b><span>86.33</span></div><div class="kv"><b>涨跌幅</b><span>0.99%</span></div><div class="kv"><b>涨跌额</b><span>0.85</span></div><div class="kv"><b>振幅</b><span>0.93%</span></div><div class="kv"><b>成交量</b><span>1664.68 万股</span></div><div class="kv"><b>成交额</b><span>N/A</span></div></div>
 <div class="tw"><table><thead><tr><th>当前价</th><th>量比</th><th>换手率</th><th>行情来源</th></tr></thead><tbody>
 <tr><td>87.00</td><td>N/A</td><td>N/A</td><td>降级兜底</td></tr>
 </tbody></table></div>
@@ -235,7 +244,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <tr><td>0.9100 美元</td><td>4</td><td>1.05%</td><td>2026-09-11</td></tr>
 </tbody></table></div>
 <p>*📋 数据来源：基于行情数据、实时报价、均线系统及技术指标计算得出。*</p></div></details></div></details>
-<details class="stock" id="stock-SCHD"><summary><span class="nm">Schwab US Dividend Equity ETF<span class="code">SCHD</span></span><span class="vd">持有<span class="sc">59</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk">决策</span><span class="bv">持有观察：市场资金流服务暂不支持，买入结论缺少资金面确认，先按观察处理。</span></div><div class="bl"><span class="bk">行情</span><span class="bv">收 35.33　-0.31%　量比 1.14　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk">价位</span><span class="bv">买 35.32　次 34.92　止损 34.32　目标 37.34</span></div><div class="bl"><span class="bk">仓位</span><span class="bv">3成</span></div><div class="bl"><span class="bk">风险</span><span class="bv">宏观市场波动可能带来指数跟踪误差；若大盘整体走弱可能引发板块回调</span></div><div class="bl"><span class="bk">利好</span><span class="bv">TTM股息率达2.98%，具备良好的红利防御属性；短期价格回踩均线获得支撑，技术面形态抗跌</span></div><div class="bl"><span class="bk">清单</span><span class="bv">过 4 · 待核 2</span></div><div class="bl"><span class="bk">数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
+<details class="stock" id="stock-SCHD"><summary><span class="nm"><span class="cd">SCHD</span><span class="nn">嘉信红利ETF</span></span><span class="vd">持有<span class="sc">59</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🎯</i>决策</span><span class="bv">持有观察：市场资金流服务暂不支持，买入结论缺少资金面确认，先按观察处理。</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>行情</span><span class="bv">收 35.33　-0.31%　量比 1.14　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">📍</i>操作</span><span class="bv">买 35.32　次 34.92　止损 34.32　目标 37.34</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>仓位</span><span class="bv">3成</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🚨</i>风险</span><span class="bv">宏观市场波动可能带来指数跟踪误差；若大盘整体走弱可能引发板块回调</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">✨</i>利好</span><span class="bv">TTM股息率达2.98%，具备良好的红利防御属性；短期价格回踩均线获得支撑，技术面形态抗跌</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>清单</span><span class="bv">过 4 · 待核 2</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
 <p><b>💭 舆情情绪</b>: 市场情绪保持中性偏稳，红利ETF抗跌属性受关注。</p>
 <p><b>📊 业绩预期</b>: 基于标的指数成分股整体表现，分红稳定，现金流健康。</p>
 <p><b>🚨 风险警报</b>:</p>
@@ -258,9 +267,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <tr><td>💼 <b>持仓者</b></td><td>持仓以关键支撑为风控线，资金流恢复前控制仓位。</td></tr>
 </tbody></table></div>
 <h4>📈 当日行情</h4>
-<div class="tw"><table><thead><tr><th>收盘</th><th>昨收</th><th>开盘</th><th>最高</th><th>最低</th><th>涨跌幅</th><th>涨跌额</th><th>振幅</th><th>成交量</th><th>成交额</th></tr></thead><tbody>
-<tr><td>35.33</td><td>35.44</td><td>35.49</td><td>35.63</td><td>35.30</td><td>-0.31%</td><td>-0.11</td><td>0.93%</td><td>2932.96 万股</td><td>N/A</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>收盘</b><span>35.33</span></div><div class="kv"><b>昨收</b><span>35.44</span></div><div class="kv"><b>开盘</b><span>35.49</span></div><div class="kv"><b>最高</b><span>35.63</span></div><div class="kv"><b>最低</b><span>35.30</span></div><div class="kv"><b>涨跌幅</b><span>-0.31%</span></div><div class="kv"><b>涨跌额</b><span>-0.11</span></div><div class="kv"><b>振幅</b><span>0.93%</span></div><div class="kv"><b>成交量</b><span>2932.96 万股</span></div><div class="kv"><b>成交额</b><span>N/A</span></div></div>
 <div class="tw"><table><thead><tr><th>当前价</th><th>量比</th><th>换手率</th><th>行情来源</th></tr></thead><tbody>
 <tr><td>35.33</td><td>N/A</td><td>N/A</td><td>降级兜底</td></tr>
 </tbody></table></div>
@@ -333,7 +340,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <tr><td>1.0550 美元</td><td>4</td><td>2.99%</td><td>2026-09-23</td></tr>
 </tbody></table></div>
 <p>*📋 数据来源：基于系统提供的日线数据、实时报价及技术分析指标计算得出。*</p></div></details></div></details>
-<details class="stock" id="stock-AAPL"><summary><span class="nm">Apple Inc.<span class="code">AAPL</span></span><span class="vd">持有<span class="sc">59</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk">决策</span><span class="bv">持有观察：市场资金流服务暂不支持，买入结论缺少资金面确认，先按观察处理。</span></div><div class="bl"><span class="bk">行情</span><span class="bv">收 351.19　-0.79%　量比 0.8　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk">价位</span><span class="bv">买 354.68　次 351.86　止损 350.17　目标 362.37</span></div><div class="bl"><span class="bk">仓位</span><span class="bv">3成</span></div><div class="bl"><span class="bk">清单</span><span class="bv">过 4 · 待核 2</span></div><div class="bl"><span class="bk">数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
+<details class="stock" id="stock-AAPL"><summary><span class="nm"><span class="cd">AAPL</span><span class="nn">苹果</span></span><span class="vd">持有<span class="sc">59</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🎯</i>决策</span><span class="bv">持有观察：市场资金流服务暂不支持，买入结论缺少资金面确认，先按观察处理。</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>行情</span><span class="bv">收 351.19　-0.79%　量比 0.8　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">📍</i>操作</span><span class="bv">买 354.68　次 351.86　止损 350.17　目标 362.37</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>仓位</span><span class="bv">3成</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🚨</i>风险</span><span class="bv">市盈率处于相对高位，需防范估值波动风险；当前行情数据存在降级，需警惕盘面波动</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">✨</i>利好</span><span class="bv">技术面维持标准多头排列，顺势做多胜率较高；处于上升通道中的缩量回踩，属于优质买点</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>清单</span><span class="bv">过 4 · 待核 2</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
 <p><b>💭 舆情情绪</b>: 技术面多头趋势良好，市场情绪整体稳健。</p>
 <p><b>📊 业绩预期</b>: 最近报告期（2026-09-30）基本面稳健，ROE表现优秀（142.26%），经营现金流充沛。</p>
 <p><b>🚨 风险警报</b>:</p>
@@ -356,9 +363,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <tr><td>💼 <b>持仓者</b></td><td>持仓以关键支撑为风控线，资金流恢复前控制仓位。</td></tr>
 </tbody></table></div>
 <h4>📈 当日行情</h4>
-<div class="tw"><table><thead><tr><th>收盘</th><th>昨收</th><th>开盘</th><th>最高</th><th>最低</th><th>涨跌幅</th><th>涨跌额</th><th>振幅</th><th>成交量</th><th>成交额</th></tr></thead><tbody>
-<tr><td>351.19</td><td>354.00</td><td>350.99</td><td>351.72</td><td>348.45</td><td>-0.79%</td><td>-2.81</td><td>0.92%</td><td>3839.62 万股</td><td>N/A</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>收盘</b><span>351.19</span></div><div class="kv"><b>昨收</b><span>354.00</span></div><div class="kv"><b>开盘</b><span>350.99</span></div><div class="kv"><b>最高</b><span>351.72</span></div><div class="kv"><b>最低</b><span>348.45</span></div><div class="kv"><b>涨跌幅</b><span>-0.79%</span></div><div class="kv"><b>涨跌额</b><span>-2.81</span></div><div class="kv"><b>振幅</b><span>0.92%</span></div><div class="kv"><b>成交量</b><span>3839.62 万股</span></div><div class="kv"><b>成交额</b><span>N/A</span></div></div>
 <div class="tw"><table><thead><tr><th>当前价</th><th>量比</th><th>换手率</th><th>行情来源</th></tr></thead><tbody>
 <tr><td>351.19</td><td>N/A</td><td>N/A</td><td>降级兜底</td></tr>
 </tbody></table></div>
@@ -426,9 +431,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <p><b>🐂 最强看多信号</b>: 标准多头排列 (MA5&gt;MA10&gt;MA20)</p>
 <p><b>🐻 最强看空信号</b>: 市盈率估值偏高</p>
 <h4>💼 财务摘要</h4>
-<div class="tw"><table><thead><tr><th>报告期</th><th>营业收入</th><th>归母净利润</th><th>经营现金流</th><th>ROE</th><th>营收同比</th><th>净利同比</th><th>毛利率</th></tr></thead><tbody>
-<tr><td>2026-09-30</td><td>1144.77 亿美元</td><td>307.11 亿美元</td><td>281.01 亿美元</td><td>142.26%</td><td>11.72%</td><td>11.81%</td><td>48.79%</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>报告期</b><span>2026-09-30</span></div><div class="kv"><b>营业收入</b><span>1144.77 亿美元</span></div><div class="kv"><b>归母净利润</b><span>307.11 亿美元</span></div><div class="kv"><b>经营现金流</b><span>281.01 亿美元</span></div><div class="kv"><b>ROE</b><span>142.26%</span></div><div class="kv"><b>营收同比</b><span>11.72%</span></div><div class="kv"><b>净利同比</b><span>11.81%</span></div><div class="kv"><b>毛利率</b><span>48.79%</span></div></div>
 <h4>💵 股东回报</h4>
 <div class="tw"><table><thead><tr><th>近12月每股现金分红(税前)</th><th>近12月分红次数</th><th>TTM 股息率</th><th>最近除息日</th></tr></thead><tbody>
 <tr><td>1.0700 美元</td><td>4</td><td>0.30%</td><td>2026-11-12</td></tr>
@@ -436,7 +439,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <h4>🧩 关联板块</h4>
 <p>Technology / Consumer Electronics</p>
 <p>*📋 数据来源：结构化交易数据与技术指标分析模型*</p></div></details></div></details>
-<details class="stock" id="stock-HII"><summary><span class="nm">Huntington Ingalls Industries,<span class="code">HII</span></span><span class="vd">观望<span class="sc">58</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk">决策</span><span class="bv">MA5乖离率安全但均线尚未完成多头排列，空仓者观望，持仓者以MA20防守。</span></div><div class="bl"><span class="bk">行情</span><span class="bv">收 302.59　-0.59%　量比 None　换手 None%　降级兜底</span></div><div class="bl"><span class="bk">价位</span><span class="bv">买 300.16　次 298.31　止损 296.76　目标 318.65</span></div><div class="bl"><span class="bk">仓位</span><span class="bv">0-2成</span></div><div class="bl"><span class="bk">风险</span><span class="bv">MA10仍低于MA20，技术面尚未形成完全顺势多头格局；筹码分布与量比数据缺失，无法精确评估主力资金筹码集中度</span></div><div class="bl"><span class="bk">利好</span><span class="bv">市盈率16.39倍、股息率1.83%，防御性防务股估值具备一定安全性；现价站在MA5与MA20之上，乖离率+0.81%处于极佳防守区间</span></div><div class="bl"><span class="bk">清单</span><span class="bv">过 3 · 不过 1 · 待核 2</span></div><div class="bl"><span class="bk">数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
+<details class="stock" id="stock-HII"><summary><span class="nm"><span class="cd">HII</span><span class="nn">亨廷顿工业</span></span><span class="vd">观望<span class="sc">58</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🎯</i>决策</span><span class="bv">MA5乖离率安全但均线尚未完成多头排列，空仓者观望，持仓者以MA20防守。</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>行情</span><span class="bv">收 302.59　-0.59%　量比 None　换手 None%　降级兜底</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">📍</i>操作</span><span class="bv">买 300.16　次 298.31　止损 296.76　目标 318.65</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>仓位</span><span class="bv">0-2成</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🚨</i>风险</span><span class="bv">MA10仍低于MA20，技术面尚未形成完全顺势多头格局；筹码分布与量比数据缺失，无法精确评估主力资金筹码集中度</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">✨</i>利好</span><span class="bv">市盈率16.39倍、股息率1.83%，防御性防务股估值具备一定安全性；现价站在MA5与MA20之上，乖离率+0.81%处于极佳防守区间</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>清单</span><span class="bv">过 3 · 不过 1 · 待核 2</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
 <p><b>💭 舆情情绪</b>: 缺乏新的消息催化，股价在均线密集区上方维持窄幅消化。</p>
 <p><b>📊 业绩预期</b>: 最近季度营收35.37亿美元，净利润2.17亿美元，经营现金流5.20亿美元，财务状况与现金流保持稳健。</p>
 <p><b>🚨 风险警报</b>:</p>
@@ -459,9 +462,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <tr><td>💼 <b>持仓者</b></td><td>可继续持股观望，以MA20（298.31美元）或追踪止损位296.76美元作为防守止损线。</td></tr>
 </tbody></table></div>
 <h4>📈 当日行情</h4>
-<div class="tw"><table><thead><tr><th>收盘</th><th>昨收</th><th>开盘</th><th>最高</th><th>最低</th><th>涨跌幅</th><th>涨跌额</th><th>振幅</th><th>成交量</th><th>成交额</th></tr></thead><tbody>
-<tr><td>302.59</td><td>304.39</td><td>304.87</td><td>309.58</td><td>302.34</td><td>-0.59%</td><td>-1.80</td><td>2.38%</td><td>28.29 万股</td><td>N/A</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>收盘</b><span>302.59</span></div><div class="kv"><b>昨收</b><span>304.39</span></div><div class="kv"><b>开盘</b><span>304.87</span></div><div class="kv"><b>最高</b><span>309.58</span></div><div class="kv"><b>最低</b><span>302.34</span></div><div class="kv"><b>涨跌幅</b><span>-0.59%</span></div><div class="kv"><b>涨跌额</b><span>-1.80</span></div><div class="kv"><b>振幅</b><span>2.38%</span></div><div class="kv"><b>成交量</b><span>28.29 万股</span></div><div class="kv"><b>成交额</b><span>N/A</span></div></div>
 <div class="tw"><table><thead><tr><th>当前价</th><th>量比</th><th>换手率</th><th>行情来源</th></tr></thead><tbody>
 <tr><td>302.59</td><td>N/A</td><td>N/A</td><td>降级兜底</td></tr>
 </tbody></table></div>
@@ -530,9 +531,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <p><b>🐂 最强看多信号</b>: 价格重回MA5与MA20上方且乖离率极低（+0.81%）</p>
 <p><b>🐻 最强看空信号</b>: 均线系统未完成标准多头排列（MA10&lt;MA20）</p>
 <h4>💼 财务摘要</h4>
-<div class="tw"><table><thead><tr><th>报告期</th><th>营业收入</th><th>归母净利润</th><th>经营现金流</th><th>ROE</th><th>营收同比</th><th>净利同比</th><th>毛利率</th></tr></thead><tbody>
-<tr><td>2026-09-30</td><td>35.37 亿美元</td><td>2.17 亿美元</td><td>5.20 亿美元</td><td>13.99%</td><td>10.81%</td><td>49.66%</td><td>12.72%</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>报告期</b><span>2026-09-30</span></div><div class="kv"><b>营业收入</b><span>35.37 亿美元</span></div><div class="kv"><b>归母净利润</b><span>2.17 亿美元</span></div><div class="kv"><b>经营现金流</b><span>5.20 亿美元</span></div><div class="kv"><b>ROE</b><span>13.99%</span></div><div class="kv"><b>营收同比</b><span>10.81%</span></div><div class="kv"><b>净利同比</b><span>49.66%</span></div><div class="kv"><b>毛利率</b><span>12.72%</span></div></div>
 <h4>💵 股东回报</h4>
 <div class="tw"><table><thead><tr><th>近12月每股现金分红(税前)</th><th>近12月分红次数</th><th>TTM 股息率</th><th>最近除息日</th></tr></thead><tbody>
 <tr><td>5.5500 美元</td><td>4</td><td>1.83%</td><td>2026-11-27</td></tr>
@@ -540,7 +539,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <h4>🧩 关联板块</h4>
 <p>Industrials / Aerospace &amp; Defense</p>
 <p>*📋 数据来源：结构化行情与实时技术分析上下文*</p></div></details></div></details>
-<details class="stock" id="stock-BRK-B"><summary><span class="nm">Berkshire Hathaway Inc. New<span class="code">BRK.B</span></span><span class="vd">观望<span class="sc">52</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk">决策</span><span class="bv">股价暂跌破短中期均线，未满足多头排列，建议观望等待止跌企稳。</span></div><div class="bl"><span class="bk">行情</span><span class="bv">收 573.72　-0.07%　量比 0.75　换手 数据缺失，无法判断%　降级兜底</span></div><div class="bl"><span class="bk">价位</span><span class="bv">买 560.80　次 577.10　止损 556.57　目标 595.50</span></div><div class="bl"><span class="bk">仓位</span><span class="bv">0-3成</span></div><div class="bl"><span class="bk">风险</span><span class="bv">股价回调跌破MA5、MA10与MA20三条短中期均线；已跌破ATR跟踪止损位（579.07美元），动能暂时转弱</span></div><div class="bl"><span class="bk">利好</span><span class="bv">动态市盈率仅为16.07倍，整体估值处于合理安全区间；乖离率仅-0.57%，不存在严重偏离均线带来的抛售压力</span></div><div class="bl"><span class="bk">清单</span><span class="bv">过 3 · 不过 1 · 待核 2</span></div><div class="bl"><span class="bk">数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
+<details class="stock" id="stock-BRK-B"><summary><span class="nm"><span class="cd">BRK-B</span><span class="nn">伯克希尔</span></span><span class="vd">观望<span class="sc">52</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🎯</i>决策</span><span class="bv">股价暂跌破短中期均线，未满足多头排列，建议观望等待止跌企稳。</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>行情</span><span class="bv">收 573.72　-0.07%　量比 0.75　换手 数据缺失，无法判断%　降级兜底</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">📍</i>操作</span><span class="bv">买 560.80　次 577.10　止损 556.57　目标 595.50</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>仓位</span><span class="bv">0-3成</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🚨</i>风险</span><span class="bv">股价回调跌破MA5、MA10与MA20三条短中期均线；已跌破ATR跟踪止损位（579.07美元），动能暂时转弱</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">✨</i>利好</span><span class="bv">动态市盈率仅为16.07倍，整体估值处于合理安全区间；乖离率仅-0.57%，不存在严重偏离均线带来的抛售压力</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>清单</span><span class="bv">过 3 · 不过 1 · 待核 2</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
 <p><b>💭 舆情情绪</b>: 技术面出现回调整理，市场交易情绪趋于理性观望。</p>
 <p><b>📊 业绩预期</b>: 2026三季报归母净利润达221.12亿美元，营业收入1175.93亿美元，基本面盈利能力雄厚。</p>
 <p><b>🚨 风险警报</b>:</p>
@@ -563,9 +562,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <tr><td>💼 <b>持仓者</b></td><td>持仓者建议：可继续持有并以556.57美元（ATR止损位）作为离场防线。</td></tr>
 </tbody></table></div>
 <h4>📈 当日行情</h4>
-<div class="tw"><table><thead><tr><th>收盘</th><th>昨收</th><th>开盘</th><th>最高</th><th>最低</th><th>涨跌幅</th><th>涨跌额</th><th>振幅</th><th>成交量</th><th>成交额</th></tr></thead><tbody>
-<tr><td>573.72</td><td>574.12</td><td>574.09</td><td>577.73</td><td>573.72</td><td>-0.07%</td><td>-0.40</td><td>0.70%</td><td>342.58 万股</td><td>N/A</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>收盘</b><span>573.72</span></div><div class="kv"><b>昨收</b><span>574.12</span></div><div class="kv"><b>开盘</b><span>574.09</span></div><div class="kv"><b>最高</b><span>577.73</span></div><div class="kv"><b>最低</b><span>573.72</span></div><div class="kv"><b>涨跌幅</b><span>-0.07%</span></div><div class="kv"><b>涨跌额</b><span>-0.40</span></div><div class="kv"><b>振幅</b><span>0.70%</span></div><div class="kv"><b>成交量</b><span>342.58 万股</span></div><div class="kv"><b>成交额</b><span>N/A</span></div></div>
 <div class="tw"><table><thead><tr><th>当前价</th><th>量比</th><th>换手率</th><th>行情来源</th></tr></thead><tbody>
 <tr><td>573.72</td><td>N/A</td><td>N/A</td><td>降级兜底</td></tr>
 </tbody></table></div>
@@ -634,9 +631,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <p><b>🐂 最强看多信号</b>: 基本面持续优异且动态PE 16.07倍具备估值保护</p>
 <p><b>🐻 最强看空信号</b>: 股价跌破MA5/MA10/MA20且ATR跟踪止损被破损</p>
 <h4>💼 财务摘要</h4>
-<div class="tw"><table><thead><tr><th>报告期</th><th>营业收入</th><th>归母净利润</th><th>经营现金流</th><th>ROE</th><th>营收同比</th><th>净利同比</th><th>毛利率</th></tr></thead><tbody>
-<tr><td>2026-09-30</td><td>1175.93 亿美元</td><td>221.12 亿美元</td><td>122.61 亿美元</td><td>10.57%</td><td>11.20%</td><td>-27.60%</td><td>26.60%</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>报告期</b><span>2026-09-30</span></div><div class="kv"><b>营业收入</b><span>1175.93 亿美元</span></div><div class="kv"><b>归母净利润</b><span>221.12 亿美元</span></div><div class="kv"><b>经营现金流</b><span>122.61 亿美元</span></div><div class="kv"><b>ROE</b><span>10.57%</span></div><div class="kv"><b>营收同比</b><span>11.20%</span></div><div class="kv"><b>净利同比</b><span>-27.60%</span></div><div class="kv"><b>毛利率</b><span>26.60%</span></div></div>
 <h4>💵 股东回报</h4>
 <div class="tw"><table><thead><tr><th>近12月每股现金分红(税前)</th><th>近12月分红次数</th><th>TTM 股息率</th><th>最近除息日</th></tr></thead><tbody>
 <tr><td>0.0000 美元</td><td>0</td><td>0.00%</td><td>N/A</td></tr>
@@ -644,7 +639,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <h4>🧩 关联板块</h4>
 <p>Financial Services / Insurance - Diversified</p>
 <p>*📋 数据来源：实时行情备用源、历史日线数据、量化多因子预计算系统*</p></div></details></div></details>
-<details class="stock" id="stock-GOOGL"><summary><span class="nm">Alphabet Inc.<span class="code">GOOGL</span></span><span class="vd">观望<span class="sc">52</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk">决策</span><span class="bv">MA5乖离率超5%红线（5.46%），严禁追高，耐心等待缩量回踩MA5逢低布局。</span></div><div class="bl"><span class="bk">行情</span><span class="bv">收 299.98　1.63%　量比 0.98　换手 数据缺失，无法判断%　降级兜底</span></div><div class="bl"><span class="bk">价位</span><span class="bv">买 284.45　次 280.49　止损 276.44　目标 304.97</span></div><div class="bl"><span class="bk">仓位</span><span class="bv">2成</span></div><div class="bl"><span class="bk">风险</span><span class="bv">MA5乖离率达+5.46%（超出5%风控红线），技术面存在强烈的超买回调修正需求。；股价已逼近布林线上轨（302.40美元）及前高压力区，短线向上空间受限。</span></div><div class="bl"><span class="bk">利好</span><span class="bv">基本面极其强劲，最新季报营收达1275.77亿美元，ROE高达44.29%。；动态PE仅为15.66倍，相较于科技巨头平均估值仍具备较强安全边际。</span></div><div class="bl"><span class="bk">清单</span><span class="bv">过 2 · 不过 2 · 待核 2</span></div><div class="bl"><span class="bk">数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
+<details class="stock" id="stock-GOOGL"><summary><span class="nm"><span class="cd">GOOGL</span><span class="nn">谷歌</span></span><span class="vd">观望<span class="sc">52</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🎯</i>决策</span><span class="bv">MA5乖离率超5%红线（5.46%），严禁追高，耐心等待缩量回踩MA5逢低布局。</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>行情</span><span class="bv">收 299.98　1.63%　量比 0.98　换手 数据缺失，无法判断%　降级兜底</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">📍</i>操作</span><span class="bv">买 284.45　次 280.49　止损 276.44　目标 304.97</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>仓位</span><span class="bv">2成</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🚨</i>风险</span><span class="bv">MA5乖离率达+5.46%（超出5%风控红线），技术面存在强烈的超买回调修正需求。；股价已逼近布林线上轨（302.40美元）及前高压力区，短线向上空间受限。</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">✨</i>利好</span><span class="bv">基本面极其强劲，最新季报营收达1275.77亿美元，ROE高达44.29%。；动态PE仅为15.66倍，相较于科技巨头平均估值仍具备较强安全边际。</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>清单</span><span class="bv">过 2 · 不过 2 · 待核 2</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
 <p><b>💭 舆情情绪</b>: 基本面长期看好，但短线股价偏离均线过远，市场追高意愿趋于谨慎。</p>
 <p><b>📊 业绩预期</b>: 业绩预期优异，经营现金流达422.90亿美元，归母净利润261.70亿美元，具备充沛现金流与长期增长动能。</p>
 <p><b>🚨 风险警报</b>:</p>
@@ -667,9 +662,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <tr><td>💼 <b>持仓者</b></td><td>持仓者可继续持有，建议将止盈/防守位提升至 MA5（约284.45美元），冲高至布林上轨（302.40美元）可逢高锁定部分利润。</td></tr>
 </tbody></table></div>
 <h4>📈 当日行情</h4>
-<div class="tw"><table><thead><tr><th>收盘</th><th>昨收</th><th>开盘</th><th>最高</th><th>最低</th><th>涨跌幅</th><th>涨跌额</th><th>振幅</th><th>成交量</th><th>成交额</th></tr></thead><tbody>
-<tr><td>299.98</td><td>295.16</td><td>295.29</td><td>301.68</td><td>294.55</td><td>1.63%</td><td>4.82</td><td>2.42%</td><td>4174.59 万股</td><td>N/A</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>收盘</b><span>299.98</span></div><div class="kv"><b>昨收</b><span>295.16</span></div><div class="kv"><b>开盘</b><span>295.29</span></div><div class="kv"><b>最高</b><span>301.68</span></div><div class="kv"><b>最低</b><span>294.55</span></div><div class="kv"><b>涨跌幅</b><span>1.63%</span></div><div class="kv"><b>涨跌额</b><span>4.82</span></div><div class="kv"><b>振幅</b><span>2.42%</span></div><div class="kv"><b>成交量</b><span>4174.59 万股</span></div><div class="kv"><b>成交额</b><span>N/A</span></div></div>
 <div class="tw"><table><thead><tr><th>当前价</th><th>量比</th><th>换手率</th><th>行情来源</th></tr></thead><tbody>
 <tr><td>299.98</td><td>N/A</td><td>N/A</td><td>降级兜底</td></tr>
 </tbody></table></div>
@@ -737,9 +730,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <p><b>🐂 最强看多信号</b>: 基本面强劲（动态PE仅15.66倍，ROE 44.29%）</p>
 <p><b>🐻 最强看空信号</b>: MA5乖离率高达+5.46%，严禁追高</p>
 <h4>💼 财务摘要</h4>
-<div class="tw"><table><thead><tr><th>报告期</th><th>营业收入</th><th>归母净利润</th><th>经营现金流</th><th>ROE</th><th>营收同比</th><th>净利同比</th><th>毛利率</th></tr></thead><tbody>
-<tr><td>2026-09-30</td><td>1275.77 亿美元</td><td>261.70 亿美元</td><td>422.90 亿美元</td><td>44.29%</td><td>24.65%</td><td>-25.18%</td><td>60.86%</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>报告期</b><span>2026-09-30</span></div><div class="kv"><b>营业收入</b><span>1275.77 亿美元</span></div><div class="kv"><b>归母净利润</b><span>261.70 亿美元</span></div><div class="kv"><b>经营现金流</b><span>422.90 亿美元</span></div><div class="kv"><b>ROE</b><span>44.29%</span></div><div class="kv"><b>营收同比</b><span>24.65%</span></div><div class="kv"><b>净利同比</b><span>-25.18%</span></div><div class="kv"><b>毛利率</b><span>60.86%</span></div></div>
 <h4>💵 股东回报</h4>
 <div class="tw"><table><thead><tr><th>近12月每股现金分红(税前)</th><th>近12月分红次数</th><th>TTM 股息率</th><th>最近除息日</th></tr></thead><tbody>
 <tr><td>0.8600 美元</td><td>4</td><td>0.29%</td><td>2026-09-04</td></tr>
@@ -747,7 +738,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <h4>🧩 关联板块</h4>
 <p>Communication Services / Internet Content &amp; Information</p>
 <p>*📋 数据来源：行情及技术指标基于美股历史日线与实时Quote计算，基本面数据来源于季度财报。*</p></div></details></div></details>
-<details class="stock" id="stock-XLI"><summary><span class="nm">State Street Industrial Select<span class="code">XLI</span></span><span class="vd">观望<span class="sc">52</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk">决策</span><span class="bv">工业ETF短期震荡偏多，乖离率尚可但未成完美多头，建议逢低观察不急于追高。</span></div><div class="bl"><span class="bk">行情</span><span class="bv">收 170.02　1.84%　量比 0.91　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk">价位</span><span class="bv">买 165.42　次 163.67　止损 165.75　目标 173.48</span></div><div class="bl"><span class="bk">仓位</span><span class="bv">2-3成</span></div><div class="bl"><span class="bk">风险</span><span class="bv">MA10尚未上穿MA20，完美多头排列尚未形成；KDJ指标显示超买状态（KDJ_J=113.8），短期存在回调需求</span></div><div class="bl"><span class="bk">利好</span><span class="bv">价格位于MA5上方，短期趋势维持向好；乖离率+2.78%，处于可接受的警戒向安全过渡区</span></div><div class="bl"><span class="bk">清单</span><span class="bv">过 4 · 待核 2</span></div><div class="bl"><span class="bk">数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
+<details class="stock" id="stock-XLI"><summary><span class="nm"><span class="cd">XLI</span><span class="nn">工业行业ETF</span></span><span class="vd">观望<span class="sc">52</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🎯</i>决策</span><span class="bv">工业ETF短期震荡偏多，乖离率尚可但未成完美多头，建议逢低观察不急于追高。</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>行情</span><span class="bv">收 170.02　1.84%　量比 0.91　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">📍</i>操作</span><span class="bv">买 165.42　次 163.67　止损 165.75　目标 173.48</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>仓位</span><span class="bv">2-3成</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🚨</i>风险</span><span class="bv">MA10尚未上穿MA20，完美多头排列尚未形成；KDJ指标显示超买状态（KDJ_J=113.8），短期存在回调需求</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">✨</i>利好</span><span class="bv">价格位于MA5上方，短期趋势维持向好；乖离率+2.78%，处于可接受的警戒向安全过渡区</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>清单</span><span class="bv">过 4 · 待核 2</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
 <p><b>💭 舆情情绪</b>: 舆情数据缺失，市场整体维持常规技术震荡格局。</p>
 <p><b>📊 业绩预期</b>: 数据缺失，无法判断</p>
 <p><b>🚨 风险警报</b>:</p>
@@ -770,9 +761,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <tr><td>💼 <b>持仓者</b></td><td>持仓者建议：短期获利且价格位于布林带上轨附近，可继续持有，注意MA20支撑（165.75美元），跌破则减仓。</td></tr>
 </tbody></table></div>
 <h4>📈 当日行情</h4>
-<div class="tw"><table><thead><tr><th>收盘</th><th>昨收</th><th>开盘</th><th>最高</th><th>最低</th><th>涨跌幅</th><th>涨跌额</th><th>振幅</th><th>成交量</th><th>成交额</th></tr></thead><tbody>
-<tr><td>170.02</td><td>166.95</td><td>167.78</td><td>170.41</td><td>167.32</td><td>1.84%</td><td>3.07</td><td>1.85%</td><td>836.81 万股</td><td>N/A</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>收盘</b><span>170.02</span></div><div class="kv"><b>昨收</b><span>166.95</span></div><div class="kv"><b>开盘</b><span>167.78</span></div><div class="kv"><b>最高</b><span>170.41</span></div><div class="kv"><b>最低</b><span>167.32</span></div><div class="kv"><b>涨跌幅</b><span>1.84%</span></div><div class="kv"><b>涨跌额</b><span>3.07</span></div><div class="kv"><b>振幅</b><span>1.85%</span></div><div class="kv"><b>成交量</b><span>836.81 万股</span></div><div class="kv"><b>成交额</b><span>N/A</span></div></div>
 <div class="tw"><table><thead><tr><th>当前价</th><th>量比</th><th>换手率</th><th>行情来源</th></tr></thead><tbody>
 <tr><td>170.02</td><td>N/A</td><td>N/A</td><td>降级兜底</td></tr>
 </tbody></table></div>
@@ -844,7 +833,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <tr><td>1.8840 美元</td><td>4</td><td>1.11%</td><td>2026-09-21</td></tr>
 </tbody></table></div>
 <p>*📋 数据来源：数据来源：聚合行情接口、技术指标量化计算*</p></div></details></div></details>
-<details class="stock" id="stock-CRSP"><summary><span class="nm">CRISPR Therapeutics AG<span class="code">CRSP</span></span><span class="vd">观望<span class="sc">49</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk">决策</span><span class="bv">短线震荡整理，均线尚未完全多头排列，建议先观望等待回踩支撑。</span></div><div class="bl"><span class="bk">行情</span><span class="bv">收 45.60　5.07%　量比 0.76　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk">价位</span><span class="bv">买 43.61　次 41.97　止损 44.31　目标 52.04</span></div><div class="bl"><span class="bk">仓位</span><span class="bv">2-3成</span></div><div class="bl"><span class="bk">风险</span><span class="bv">MA10尚未上穿MA20，中短期趋势尚未完全走强；近期未搜到相关新闻，缺乏基本面催化剂</span></div><div class="bl"><span class="bk">利好</span><span class="bv">收盘价站在MA5与MA20上方，短线具备一定韧性；RSI中性(51.7)，震荡整理中无直接空头打压</span></div><div class="bl"><span class="bk">清单</span><span class="bv">过 2 · 不过 1 · 待核 3</span></div><div class="bl"><span class="bk">数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
+<details class="stock" id="stock-CRSP"><summary><span class="nm"><span class="cd">CRSP</span><span class="nn">基因编辑</span></span><span class="vd">观望<span class="sc">49</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🎯</i>决策</span><span class="bv">短线震荡整理，均线尚未完全多头排列，建议先观望等待回踩支撑。</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>行情</span><span class="bv">收 45.60　5.07%　量比 0.76　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">📍</i>操作</span><span class="bv">买 43.61　次 41.97　止损 44.31　目标 52.04</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>仓位</span><span class="bv">2-3成</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🚨</i>风险</span><span class="bv">MA10尚未上穿MA20，中短期趋势尚未完全走强；近期未搜到相关新闻，缺乏基本面催化剂</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">✨</i>利好</span><span class="bv">收盘价站在MA5与MA20上方，短线具备一定韧性；RSI中性(51.7)，震荡整理中无直接空头打压</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>清单</span><span class="bv">过 2 · 不过 1 · 待核 3</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
 <p><b>💭 舆情情绪</b>: 无重大舆情，市场情绪保持中性偏震荡。</p>
 <p><b>📊 业绩预期</b>: 最近报告期为2026-09-30，营业收入1232.3万美元，归母净利润-11143.7万美元，持续处于研发投入期的亏损状态。</p>
 <p><b>🚨 风险警报</b>:</p>
@@ -867,9 +856,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <tr><td>💼 <b>持仓者</b></td><td>持仓者建议：短期震荡整理，注意MA20支撑位，未跌破前可暂持观望。</td></tr>
 </tbody></table></div>
 <h4>📈 当日行情</h4>
-<div class="tw"><table><thead><tr><th>收盘</th><th>昨收</th><th>开盘</th><th>最高</th><th>最低</th><th>涨跌幅</th><th>涨跌额</th><th>振幅</th><th>成交量</th><th>成交额</th></tr></thead><tbody>
-<tr><td>45.60</td><td>43.40</td><td>43.76</td><td>46.20</td><td>43.57</td><td>5.07%</td><td>2.20</td><td>6.06%</td><td>140.51 万股</td><td>N/A</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>收盘</b><span>45.60</span></div><div class="kv"><b>昨收</b><span>43.40</span></div><div class="kv"><b>开盘</b><span>43.76</span></div><div class="kv"><b>最高</b><span>46.20</span></div><div class="kv"><b>最低</b><span>43.57</span></div><div class="kv"><b>涨跌幅</b><span>5.07%</span></div><div class="kv"><b>涨跌额</b><span>2.20</span></div><div class="kv"><b>振幅</b><span>6.06%</span></div><div class="kv"><b>成交量</b><span>140.51 万股</span></div><div class="kv"><b>成交额</b><span>N/A</span></div></div>
 <div class="tw"><table><thead><tr><th>当前价</th><th>量比</th><th>换手率</th><th>行情来源</th></tr></thead><tbody>
 <tr><td>45.60</td><td>N/A</td><td>N/A</td><td>降级兜底</td></tr>
 </tbody></table></div>
@@ -938,9 +925,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <p><b>🐂 最强看多信号</b>: 价格站在MA5及MA20上方，短线抗跌</p>
 <p><b>🐻 最强看空信号</b>: MA10尚未上穿MA20，趋势不够稳固</p>
 <h4>💼 财务摘要</h4>
-<div class="tw"><table><thead><tr><th>报告期</th><th>营业收入</th><th>归母净利润</th><th>经营现金流</th><th>ROE</th><th>营收同比</th><th>净利同比</th><th>毛利率</th></tr></thead><tbody>
-<tr><td>2026-09-30</td><td>1232.30 万美元</td><td>-1.11 亿美元</td><td>-8968.40 万美元</td><td>-25.60%</td><td>1325.10%</td><td>-4.69%</td><td>0.00%</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>报告期</b><span>2026-09-30</span></div><div class="kv"><b>营业收入</b><span>1232.30 万美元</span></div><div class="kv"><b>归母净利润</b><span>-1.11 亿美元</span></div><div class="kv"><b>经营现金流</b><span>-8968.40 万美元</span></div><div class="kv"><b>ROE</b><span>-25.60%</span></div><div class="kv"><b>营收同比</b><span>1325.10%</span></div><div class="kv"><b>净利同比</b><span>-4.69%</span></div><div class="kv"><b>毛利率</b><span>0.00%</span></div></div>
 <h4>💵 股东回报</h4>
 <div class="tw"><table><thead><tr><th>近12月每股现金分红(税前)</th><th>近12月分红次数</th><th>TTM 股息率</th><th>最近除息日</th></tr></thead><tbody>
 <tr><td>0.0000 美元</td><td>0</td><td>0.00%</td><td>N/A</td></tr>
@@ -948,7 +933,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <h4>🧩 关联板块</h4>
 <p>Healthcare / Biotechnology</p>
 <p>*📋 数据来源：基于storage.get_analysis_context提供的日线数据及realtime_quote实时行情增强数据*</p></div></details></div></details>
-<details class="stock" id="stock-UNH"><summary><span class="nm">UnitedHealth Group Incorporated<span class="code">UNH</span></span><span class="vd">观望<span class="sc">47</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk">决策</span><span class="bv">空头排列未改，技术面偏弱，建议暂时观望切勿盲目抄底。</span></div><div class="bl"><span class="bk">行情</span><span class="bv">收 350.60　-1.28%　量比 0.86　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk">价位</span><span class="bv">买 349.04　次 347.10　止损 340.00　目标 376.26</span></div><div class="bl"><span class="bk">仓位</span><span class="bv">0-1成</span></div><div class="bl"><span class="bk">风险</span><span class="bv">当前均线系统呈空头排列（MA5&lt;MA10&lt;MA20），中短期下行趋势明显；ADX显示强趋势但方向向下，空头动能占优</span></div><div class="bl"><span class="bk">利好</span><span class="bv">价格目前贴近MA5（乖离率+0.45%），短期有弱势反弹的技术需求；PE估值适中，长期基本面稳健</span></div><div class="bl"><span class="bk">清单</span><span class="bv">过 4 · 不过 1 · 待核 1</span></div><div class="bl"><span class="bk">数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
+<details class="stock" id="stock-UNH"><summary><span class="nm"><span class="cd">UNH</span><span class="nn">联合健康</span></span><span class="vd">观望<span class="sc">47</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🎯</i>决策</span><span class="bv">空头排列未改，技术面偏弱，建议暂时观望切勿盲目抄底。</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>行情</span><span class="bv">收 350.60　-1.28%　量比 0.86　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">📍</i>操作</span><span class="bv">买 349.04　次 347.10　止损 340.00　目标 376.26</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>仓位</span><span class="bv">0-1成</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🚨</i>风险</span><span class="bv">当前均线系统呈空头排列（MA5&lt;MA10&lt;MA20），中短期下行趋势明显；ADX显示强趋势但方向向下，空头动能占优</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">✨</i>利好</span><span class="bv">价格目前贴近MA5（乖离率+0.45%），短期有弱势反弹的技术需求；PE估值适中，长期基本面稳健</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>清单</span><span class="bv">过 4 · 不过 1 · 待核 1</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
 <p><b>💭 舆情情绪</b>: 技术面偏空，情绪整体谨慎。</p>
 <p><b>📊 业绩预期</b>: 业绩预期稳定，基于公司成熟的商业模式与稳健的财务表现。</p>
 <p><b>🚨 风险警报</b>:</p>
@@ -971,9 +956,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <tr><td>💼 <b>持仓者</b></td><td>持仓者建议：若已轻仓被套，可依托MA5附近支撑暂且观望，若跌破关键支撑则分批减仓控制风险。</td></tr>
 </tbody></table></div>
 <h4>📈 当日行情</h4>
-<div class="tw"><table><thead><tr><th>收盘</th><th>昨收</th><th>开盘</th><th>最高</th><th>最低</th><th>涨跌幅</th><th>涨跌额</th><th>振幅</th><th>成交量</th><th>成交额</th></tr></thead><tbody>
-<tr><td>350.60</td><td>355.13</td><td>356.00</td><td>356.64</td><td>347.10</td><td>-1.28%</td><td>-4.53</td><td>2.69%</td><td>662.59 万股</td><td>N/A</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>收盘</b><span>350.60</span></div><div class="kv"><b>昨收</b><span>355.13</span></div><div class="kv"><b>开盘</b><span>356.00</span></div><div class="kv"><b>最高</b><span>356.64</span></div><div class="kv"><b>最低</b><span>347.10</span></div><div class="kv"><b>涨跌幅</b><span>-1.28%</span></div><div class="kv"><b>涨跌额</b><span>-4.53</span></div><div class="kv"><b>振幅</b><span>2.69%</span></div><div class="kv"><b>成交量</b><span>662.59 万股</span></div><div class="kv"><b>成交额</b><span>N/A</span></div></div>
 <div class="tw"><table><thead><tr><th>当前价</th><th>量比</th><th>换手率</th><th>行情来源</th></tr></thead><tbody>
 <tr><td>350.60</td><td>N/A</td><td>N/A</td><td>降级兜底</td></tr>
 </tbody></table></div>
@@ -1041,9 +1024,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <p><b>🐂 最强看多信号</b>: 乖离率较小且价格贴近MA5</p>
 <p><b>🐻 最强看空信号</b>: 均线空头排列（MA5&lt;MA10&lt;MA20）</p>
 <h4>💼 财务摘要</h4>
-<div class="tw"><table><thead><tr><th>报告期</th><th>营业收入</th><th>归母净利润</th><th>经营现金流</th><th>ROE</th><th>营收同比</th><th>净利同比</th><th>毛利率</th></tr></thead><tbody>
-<tr><td>2026-09-30</td><td>1126.94 亿美元</td><td>41.10 亿美元</td><td>51.23 亿美元</td><td>15.77%</td><td>-0.41%</td><td>75.04%</td><td>20.05%</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>报告期</b><span>2026-09-30</span></div><div class="kv"><b>营业收入</b><span>1126.94 亿美元</span></div><div class="kv"><b>归母净利润</b><span>41.10 亿美元</span></div><div class="kv"><b>经营现金流</b><span>51.23 亿美元</span></div><div class="kv"><b>ROE</b><span>15.77%</span></div><div class="kv"><b>营收同比</b><span>-0.41%</span></div><div class="kv"><b>净利同比</b><span>75.04%</span></div><div class="kv"><b>毛利率</b><span>20.05%</span></div></div>
 <h4>💵 股东回报</h4>
 <div class="tw"><table><thead><tr><th>近12月每股现金分红(税前)</th><th>近12月分红次数</th><th>TTM 股息率</th><th>最近除息日</th></tr></thead><tbody>
 <tr><td>9.0600 美元</td><td>4</td><td>2.58%</td><td>2026-09-14</td></tr>
@@ -1051,7 +1032,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <h4>🧩 关联板块</h4>
 <p>Healthcare / Healthcare Plans</p>
 <p>*📋 数据来源：结构化行情数据、技术指标计算、财报估值数据*</p></div></details></div></details>
-<details class="stock" id="stock-APH"><summary><span class="nm">Amphenol Corporation<span class="code">APH</span></span><span class="vd">观望<span class="sc">45</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk">决策</span><span class="bv">短线乖离过大处于超买区，切勿盲目追高，等待缩量回踩MA5或MA10支撑再寻找吸纳机会。</span></div><div class="bl"><span class="bk">行情</span><span class="bv">收 83.81　5.71%　量比 1.05　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk">价位</span><span class="bv">买 76.96　次 76.02　止损 74.89　目标 84.91</span></div><div class="bl"><span class="bk">仓位</span><span class="bv">0-2成</span></div><div class="bl"><span class="bk">清单</span><span class="bv">过 3 · 不过 1 · 待核 2</span></div><div class="bl"><span class="bk">数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
+<details class="stock" id="stock-APH"><summary><span class="nm"><span class="cd">APH</span><span class="nn">安费诺</span></span><span class="vd">观望<span class="sc">45</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🎯</i>决策</span><span class="bv">短线乖离过大处于超买区，切勿盲目追高，等待缩量回踩MA5或MA10支撑再寻找吸纳机会。</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>行情</span><span class="bv">收 83.81　5.71%　量比 1.05　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">📍</i>操作</span><span class="bv">买 76.96　次 76.02　止损 74.89　目标 84.91</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>仓位</span><span class="bv">0-2成</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🚨</i>风险</span><span class="bv">乖离率过高(8.91%&gt;5.0%)，存在技术性回调需求，严禁追高！；KDJ指标显示超买(KDJ_J=109.1)，短线过热风险显著。</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">✨</i>利好</span><span class="bv">ROE高达40.08%，基本面盈利能力极其优异。；BOLL通道上轨呈现扩张迹象，中短期多头动能依然存在。</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>清单</span><span class="bv">过 3 · 不过 1 · 待核 2</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
 <p><b>💭 舆情情绪</b>: 基本面优异，但技术面短线超买，市场情绪偏向谨慎观望。</p>
 <p><b>📊 业绩预期</b>: 最近报告期为2026-09-30，营业收入超102亿美元，归母净利润超20.3亿美元，基本面稳健。</p>
 <p><b>🚨 风险警报</b>:</p>
@@ -1074,9 +1055,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <tr><td>💼 <b>持仓者</b></td><td>持仓者建议：当前获利盘较多且乖离率偏高，短期注意止盈或设定动态移动止盈保护，不破MA10可暂且持有。</td></tr>
 </tbody></table></div>
 <h4>📈 当日行情</h4>
-<div class="tw"><table><thead><tr><th>收盘</th><th>昨收</th><th>开盘</th><th>最高</th><th>最低</th><th>涨跌幅</th><th>涨跌额</th><th>振幅</th><th>成交量</th><th>成交额</th></tr></thead><tbody>
-<tr><td>83.81</td><td>79.28</td><td>80.94</td><td>84.91</td><td>80.20</td><td>5.71%</td><td>4.53</td><td>5.94%</td><td>1867.24 万股</td><td>N/A</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>收盘</b><span>83.81</span></div><div class="kv"><b>昨收</b><span>79.28</span></div><div class="kv"><b>开盘</b><span>80.94</span></div><div class="kv"><b>最高</b><span>84.91</span></div><div class="kv"><b>最低</b><span>80.20</span></div><div class="kv"><b>涨跌幅</b><span>5.71%</span></div><div class="kv"><b>涨跌额</b><span>4.53</span></div><div class="kv"><b>振幅</b><span>5.94%</span></div><div class="kv"><b>成交量</b><span>1867.24 万股</span></div><div class="kv"><b>成交额</b><span>N/A</span></div></div>
 <div class="tw"><table><thead><tr><th>当前价</th><th>量比</th><th>换手率</th><th>行情来源</th></tr></thead><tbody>
 <tr><td>83.81</td><td>N/A</td><td>N/A</td><td>降级兜底</td></tr>
 </tbody></table></div>
@@ -1144,9 +1123,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <p><b>🐂 最强看多信号</b>: ROE高达40%且基本面表现强劲</p>
 <p><b>🐻 最强看空信号</b>: 乖离率高达8.91%且KDJ超买</p>
 <h4>💼 财务摘要</h4>
-<div class="tw"><table><thead><tr><th>报告期</th><th>营业收入</th><th>归母净利润</th><th>经营现金流</th><th>ROE</th><th>营收同比</th><th>净利同比</th><th>毛利率</th></tr></thead><tbody>
-<tr><td>2026-09-30</td><td>102.30 亿美元</td><td>20.34 亿美元</td><td>20.79 亿美元</td><td>40.08%</td><td>65.14%</td><td>63.31%</td><td>39.21%</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>报告期</b><span>2026-09-30</span></div><div class="kv"><b>营业收入</b><span>102.30 亿美元</span></div><div class="kv"><b>归母净利润</b><span>20.34 亿美元</span></div><div class="kv"><b>经营现金流</b><span>20.79 亿美元</span></div><div class="kv"><b>ROE</b><span>40.08%</span></div><div class="kv"><b>营收同比</b><span>65.14%</span></div><div class="kv"><b>净利同比</b><span>63.31%</span></div><div class="kv"><b>毛利率</b><span>39.21%</span></div></div>
 <h4>💵 股东回报</h4>
 <div class="tw"><table><thead><tr><th>近12月每股现金分红(税前)</th><th>近12月分红次数</th><th>TTM 股息率</th><th>最近除息日</th></tr></thead><tbody>
 <tr><td>0.5000 美元</td><td>4</td><td>0.60%</td><td>2026-09-22</td></tr>
@@ -1154,7 +1131,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <h4>🧩 关联板块</h4>
 <p>Technology / Electronic Components</p>
 <p>*📋 数据来源：结构化行情数据、财务财报数据及技术指标计算*</p></div></details></div></details>
-<details class="stock" id="stock-AVGO"><summary><span class="nm">Broadcom Inc.<span class="code">AVGO</span></span><span class="vd">观望<span class="sc">45</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk">决策</span><span class="bv">短期涨幅过大乖离率偏高，均线系统尚在修复中，切勿盲目追高，建议耐心等待缩量回踩。</span></div><div class="bl"><span class="bk">行情</span><span class="bv">收 341.86　5.41%　量比 0.83　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk">价位</span><span class="bv">买 316.09　次 324.07　止损 303.03　目标 367.37</span></div><div class="bl"><span class="bk">仓位</span><span class="bv">2-3成</span></div><div class="bl"><span class="bk">清单</span><span class="bv">过 2 · 不过 2 · 待核 3</span></div><div class="bl"><span class="bk">数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
+<details class="stock" id="stock-AVGO"><summary><span class="nm"><span class="cd">AVGO</span><span class="nn">博通</span></span><span class="vd">观望<span class="sc">45</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🎯</i>决策</span><span class="bv">短期涨幅过大乖离率偏高，均线系统尚在修复中，切勿盲目追高，建议耐心等待缩量回踩。</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>行情</span><span class="bv">收 341.86　5.41%　量比 0.83　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">📍</i>操作</span><span class="bv">买 316.09　次 324.07　止损 303.03　目标 367.37</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>仓位</span><span class="bv">2-3成</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🚨</i>风险</span><span class="bv">⚠️ 空头排列中，趋势尚未完全转多；❌ MA5乖离率达到 +8.15%，远超5%警戒线，严禁追高；⚠️ 技术面与短线超买特征并存，存在震荡回踩需求</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">✨</i>利好</span><span class="bv">✅ 归母净利润与经营现金流保持稳健，基本面基础扎实；✅ 股价突破布林中轨，中轨偏向上行区间</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>清单</span><span class="bv">过 2 · 不过 2 · 待核 3</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
 <p><b>💭 舆情情绪</b>: 基本面扎实稳健，但短线技术面乖离率过高，市场处于震荡偏多但需防范回调阶段。</p>
 <p><b>📊 业绩预期</b>: 基于最新财报，营业收入与现金流表现稳健，整体基本面健康。</p>
 <p><b>🚨 风险警报</b>:</p>
@@ -1178,9 +1155,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <tr><td>💼 <b>持仓者</b></td><td>持仓者建议：若已持有可暂设好移动止损，注意短线获利回吐风险，不破关键支撑暂可持有。</td></tr>
 </tbody></table></div>
 <h4>📈 当日行情</h4>
-<div class="tw"><table><thead><tr><th>收盘</th><th>昨收</th><th>开盘</th><th>最高</th><th>最低</th><th>涨跌幅</th><th>涨跌额</th><th>振幅</th><th>成交量</th><th>成交额</th></tr></thead><tbody>
-<tr><td>341.86</td><td>324.30</td><td>332.51</td><td>346.06</td><td>330.00</td><td>5.41%</td><td>17.56</td><td>4.95%</td><td>2632.54 万股</td><td>N/A</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>收盘</b><span>341.86</span></div><div class="kv"><b>昨收</b><span>324.30</span></div><div class="kv"><b>开盘</b><span>332.51</span></div><div class="kv"><b>最高</b><span>346.06</span></div><div class="kv"><b>最低</b><span>330.00</span></div><div class="kv"><b>涨跌幅</b><span>5.41%</span></div><div class="kv"><b>涨跌额</b><span>17.56</span></div><div class="kv"><b>振幅</b><span>4.95%</span></div><div class="kv"><b>成交量</b><span>2632.54 万股</span></div><div class="kv"><b>成交额</b><span>N/A</span></div></div>
 <div class="tw"><table><thead><tr><th>当前价</th><th>量比</th><th>换手率</th><th>行情来源</th></tr></thead><tbody>
 <tr><td>341.86</td><td>N/A</td><td>N/A</td><td>降级兜底</td></tr>
 </tbody></table></div>
@@ -1249,9 +1224,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <p><b>🐂 最强看多信号</b>: 基本面稳健且价格位于布林中轨上方</p>
 <p><b>🐻 最强看空信号</b>: MA5乖离率过高(+8.15%)且均线未形成多头排列</p>
 <h4>💼 财务摘要</h4>
-<div class="tw"><table><thead><tr><th>报告期</th><th>营业收入</th><th>归母净利润</th><th>经营现金流</th><th>ROE</th><th>营收同比</th><th>净利同比</th><th>毛利率</th></tr></thead><tbody>
-<tr><td>2026-07-31</td><td>295.91 亿美元</td><td>130.88 亿美元</td><td>141.97 亿美元</td><td>44.24%</td><td>85.50%</td><td>216.14%</td><td>75.52%</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>报告期</b><span>2026-07-31</span></div><div class="kv"><b>营业收入</b><span>295.91 亿美元</span></div><div class="kv"><b>归母净利润</b><span>130.88 亿美元</span></div><div class="kv"><b>经营现金流</b><span>141.97 亿美元</span></div><div class="kv"><b>ROE</b><span>44.24%</span></div><div class="kv"><b>营收同比</b><span>85.50%</span></div><div class="kv"><b>净利同比</b><span>216.14%</span></div><div class="kv"><b>毛利率</b><span>75.52%</span></div></div>
 <h4>💵 股东回报</h4>
 <div class="tw"><table><thead><tr><th>近12月每股现金分红(税前)</th><th>近12月分红次数</th><th>TTM 股息率</th><th>最近除息日</th></tr></thead><tbody>
 <tr><td>2.6000 美元</td><td>4</td><td>0.76%</td><td>2026-09-21</td></tr>
@@ -1259,7 +1232,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <h4>🧩 关联板块</h4>
 <p>Technology / Semiconductors</p>
 <p>*📋 数据来源：Realtime Quote, Technical Indicators, Storage Daily Bars*</p></div></details></div></details>
-<details class="stock" id="stock-DRAM"><summary><span class="nm">Roundhill Memory ETF<span class="code">DRAM</span></span><span class="vd">观望<span class="sc">45</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk">决策</span><span class="bv">乖离率显著偏高且缩量上涨，切忌盲目追高，等待回踩MA5或MA10再行布局。</span></div><div class="bl"><span class="bk">行情</span><span class="bv">收 42.88　4.76%　量比 0.62　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk">价位</span><span class="bv">买 38.43　次 38.16　止损 36.02　目标 47.19</span></div><div class="bl"><span class="bk">仓位</span><span class="bv">0-2成</span></div><div class="bl"><span class="bk">风险</span><span class="bv">乖离率高达+11.59%，严重偏离MA5，存在技术性回调需求；量比为0.62，属于缩量上涨形态，上攻动能有所减弱；ADX虽显示强趋势，但-DI大于+DI，整体处于熊市大趋势中的反弹阶段</span></div><div class="bl"><span class="bk">利好</span><span class="bv">短期价格强势反弹，突破MA5及MA10，短线情绪回暖；动态市盈率10.89，处于相对合理区间</span></div><div class="bl"><span class="bk">清单</span><span class="bv">过 2 · 不过 1 · 待核 2</span></div><div class="bl"><span class="bk">数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
+<details class="stock" id="stock-DRAM"><summary><span class="nm"><span class="cd">DRAM</span><span class="nn">存储芯片ETF</span></span><span class="vd">观望<span class="sc">45</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🎯</i>决策</span><span class="bv">乖离率显著偏高且缩量上涨，切忌盲目追高，等待回踩MA5或MA10再行布局。</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>行情</span><span class="bv">收 42.88　4.76%　量比 0.62　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">📍</i>操作</span><span class="bv">买 38.43　次 38.16　止损 36.02　目标 47.19</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>仓位</span><span class="bv">0-2成</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🚨</i>风险</span><span class="bv">乖离率高达+11.59%，严重偏离MA5，存在技术性回调需求；量比为0.62，属于缩量上涨形态，上攻动能有所减弱；ADX虽显示强趋势，但-DI大于+DI，整体处于熊市大趋势中的反弹阶段</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">✨</i>利好</span><span class="bv">短期价格强势反弹，突破MA5及MA10，短线情绪回暖；动态市盈率10.89，处于相对合理区间</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>清单</span><span class="bv">过 2 · 不过 1 · 待核 2</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
 <p><b>💭 舆情情绪</b>: 短期技术面伴随反弹情绪修复，但乖离过大压制追高意愿，整体呈震荡整理预期。</p>
 <p><b>📊 业绩预期</b>: 作为内存主题ETF，业绩表现取决于半导体及存储芯片成分股整体行业景气度。</p>
 <p><b>🚨 风险警报</b>:</p>
@@ -1283,9 +1256,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <tr><td>💼 <b>持仓者</b></td><td>持仓者建议：若已获利可逢高适当减仓锁利，未跌破MA10（38.16美元）前可暂行持股观望，严守ATR止损位。</td></tr>
 </tbody></table></div>
 <h4>📈 当日行情</h4>
-<div class="tw"><table><thead><tr><th>收盘</th><th>昨收</th><th>开盘</th><th>最高</th><th>最低</th><th>涨跌幅</th><th>涨跌额</th><th>振幅</th><th>成交量</th><th>成交额</th></tr></thead><tbody>
-<tr><td>42.88</td><td>40.93</td><td>41.76</td><td>42.95</td><td>40.86</td><td>4.76%</td><td>1.95</td><td>5.11%</td><td>3155.21 万股</td><td>N/A</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>收盘</b><span>42.88</span></div><div class="kv"><b>昨收</b><span>40.93</span></div><div class="kv"><b>开盘</b><span>41.76</span></div><div class="kv"><b>最高</b><span>42.95</span></div><div class="kv"><b>最低</b><span>40.86</span></div><div class="kv"><b>涨跌幅</b><span>4.76%</span></div><div class="kv"><b>涨跌额</b><span>1.95</span></div><div class="kv"><b>振幅</b><span>5.11%</span></div><div class="kv"><b>成交量</b><span>3155.21 万股</span></div><div class="kv"><b>成交额</b><span>N/A</span></div></div>
 <div class="tw"><table><thead><tr><th>当前价</th><th>量比</th><th>换手率</th><th>行情来源</th></tr></thead><tbody>
 <tr><td>42.88</td><td>N/A</td><td>N/A</td><td>降级兜底</td></tr>
 </tbody></table></div>
@@ -1353,7 +1324,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <p><b>🐂 最强看多信号</b>: 短期价格强势反弹并收于多条短期均线上方</p>
 <p><b>🐻 最强看空信号</b>: MA5乖离率高达+11.59%，且缩量上涨动能衰竭</p>
 <p>*📋 数据来源：基于storage.get_analysis_context及实时行情增强数据计算*</p></div></details></div></details>
-<details class="stock" id="stock-QQQM"><summary><span class="nm">Invesco NASDAQ 100 ETF<span class="code">QQQM</span></span><span class="vd">观望<span class="sc">45</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk">决策</span><span class="bv">短期震荡整理，均线未完全多头排列，建议保持观望不急于追高。</span></div><div class="bl"><span class="bk">行情</span><span class="bv">收 275.85　1.85%　量比 0.6　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk">价位</span><span class="bv">买 267.72　次 266.54　止损 272.36　目标 278.05</span></div><div class="bl"><span class="bk">仓位</span><span class="bv">2-3成</span></div><div class="bl"><span class="bk">风险</span><span class="bv">均线系统尚未形成完全多头排列（MA10&lt;=MA20），中期趋势仍处震荡；量能缩量（量比0.6），上攻动能有所欠缺</span></div><div class="bl"><span class="bk">利好</span><span class="bv">乖离率适中（MA5乖离率+3.04%），短期价格处于相对安全区间；守在MA20上方，短线多头结构维持弱势抵抗</span></div><div class="bl"><span class="bk">清单</span><span class="bv">过 3 · 不过 1 · 待核 2</span></div><div class="bl"><span class="bk">数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
+<details class="stock" id="stock-QQQM"><summary><span class="nm"><span class="cd">QQQM</span><span class="nn">纳指ETF</span></span><span class="vd">观望<span class="sc">45</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🎯</i>决策</span><span class="bv">短期震荡整理，均线未完全多头排列，建议保持观望不急于追高。</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>行情</span><span class="bv">收 275.85　1.85%　量比 0.6　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">📍</i>操作</span><span class="bv">买 267.72　次 266.54　止损 272.36　目标 278.05</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>仓位</span><span class="bv">2-3成</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🚨</i>风险</span><span class="bv">均线系统尚未形成完全多头排列（MA10&lt;=MA20），中期趋势仍处震荡；量能缩量（量比0.6），上攻动能有所欠缺</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">✨</i>利好</span><span class="bv">乖离率适中（MA5乖离率+3.04%），短期价格处于相对安全区间；守在MA20上方，短线多头结构维持弱势抵抗</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>清单</span><span class="bv">过 3 · 不过 1 · 待核 2</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
 <p><b>💭 舆情情绪</b>: 市场情绪中性，多空双方在关键均线附近反复争夺。</p>
 <p><b>📊 业绩预期</b>: 作为指数跟踪型ETF，业绩表现取决于成分股整体盈利与宏观环境。</p>
 <p><b>🚨 风险警报</b>:</p>
@@ -1376,9 +1347,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <tr><td>💼 <b>持仓者</b></td><td>持仓者建议：依托MA20（约272.36美元）作为防守位，不破可持股观望。</td></tr>
 </tbody></table></div>
 <h4>📈 当日行情</h4>
-<div class="tw"><table><thead><tr><th>收盘</th><th>昨收</th><th>开盘</th><th>最高</th><th>最低</th><th>涨跌幅</th><th>涨跌额</th><th>振幅</th><th>成交量</th><th>成交额</th></tr></thead><tbody>
-<tr><td>275.85</td><td>270.85</td><td>272.36</td><td>276.30</td><td>271.58</td><td>1.85%</td><td>5.00</td><td>1.74%</td><td>419.44 万股</td><td>N/A</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>收盘</b><span>275.85</span></div><div class="kv"><b>昨收</b><span>270.85</span></div><div class="kv"><b>开盘</b><span>272.36</span></div><div class="kv"><b>最高</b><span>276.30</span></div><div class="kv"><b>最低</b><span>271.58</span></div><div class="kv"><b>涨跌幅</b><span>1.85%</span></div><div class="kv"><b>涨跌额</b><span>5.00</span></div><div class="kv"><b>振幅</b><span>1.74%</span></div><div class="kv"><b>成交量</b><span>419.44 万股</span></div><div class="kv"><b>成交额</b><span>N/A</span></div></div>
 <div class="tw"><table><thead><tr><th>当前价</th><th>量比</th><th>换手率</th><th>行情来源</th></tr></thead><tbody>
 <tr><td>275.85</td><td>N/A</td><td>N/A</td><td>降级兜底</td></tr>
 </tbody></table></div>
@@ -1450,7 +1419,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <tr><td>1.3160 美元</td><td>4</td><td>0.48%</td><td>2026-09-21</td></tr>
 </tbody></table></div>
 <p>*📋 数据来源：基于系统提供Fallback行情、日线、实时报价与技术指标综合分析*</p></div></details></div></details>
-<details class="stock" id="stock-ANT"><summary><span class="nm">Anthropic, PBC<span class="code">ANT</span></span><span class="vd">观望<span class="sc">45</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk">决策</span><span class="bv">短线冲高但行情数据降级，多头基础待巩固，建议先观望不急于追高。</span></div><div class="bl"><span class="bk">行情</span><span class="bv">收 110.76　4.05%　量比 0.0　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk">价位</span><span class="bv">买 94.76　次 93.44　止损 90.00　目标 113.16</span></div><div class="bl"><span class="bk">仓位</span><span class="bv">0-1成</span></div><div class="bl"><span class="bk">风险</span><span class="bv">行情数据处于降级状态，可能存在价格延迟或偏差；当前股价偏离MA5较远，乖离率偏高存在短期回踩压力</span></div><div class="bl"><span class="bk">利好</span><span class="bv">短期均线系统呈现向上发散态势；单日价格表现强势，收盘涨幅达到4.05%</span></div><div class="bl"><span class="bk">清单</span><span class="bv">过 2 · 不过 1 · 待核 3</span></div><div class="bl"><span class="bk">数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
+<details class="stock" id="stock-ANT"><summary><span class="nm"><span class="cd">ANT</span><span class="nn">Anthropic</span></span><span class="vd">观望<span class="sc">45</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🎯</i>决策</span><span class="bv">短线冲高但行情数据降级，多头基础待巩固，建议先观望不急于追高。</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>行情</span><span class="bv">收 110.76　4.05%　量比 0.0　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">📍</i>操作</span><span class="bv">买 94.76　次 93.44　止损 90.00　目标 113.16</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>仓位</span><span class="bv">0-1成</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🚨</i>风险</span><span class="bv">行情数据处于降级状态，可能存在价格延迟或偏差；当前股价偏离MA5较远，乖离率偏高存在短期回踩压力</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">✨</i>利好</span><span class="bv">短期均线系统呈现向上发散态势；单日价格表现强势，收盘涨幅达到4.05%</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>清单</span><span class="bv">过 2 · 不过 1 · 待核 3</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
 <p><b>💭 舆情情绪</b>: 舆情数据缺失，市场情绪主要反映在技术盘面上。</p>
 <p><b>📊 业绩预期</b>: 最近报告期2026-09-30显示营业收入169.56亿元，归母净利润-152.37亿元，经营现金流26.40亿元，整体仍处于成长期高投入阶段。</p>
 <p><b>🚨 风险警报</b>:</p>
@@ -1473,9 +1442,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <tr><td>💼 <b>持仓者</b></td><td>持仓者建议：密切关注关键支撑位，若跌破MA20或短线支撑则考虑适当减仓锁定风险。</td></tr>
 </tbody></table></div>
 <h4>📈 当日行情</h4>
-<div class="tw"><table><thead><tr><th>收盘</th><th>昨收</th><th>开盘</th><th>最高</th><th>最低</th><th>涨跌幅</th><th>涨跌额</th><th>振幅</th><th>成交量</th><th>成交额</th></tr></thead><tbody>
-<tr><td>110.76</td><td>106.45</td><td>104.89</td><td>113.16</td><td>101.40</td><td>4.05%</td><td>4.31</td><td>11.05%</td><td>1.80 亿股</td><td>199.46 亿元</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>收盘</b><span>110.76</span></div><div class="kv"><b>昨收</b><span>106.45</span></div><div class="kv"><b>开盘</b><span>104.89</span></div><div class="kv"><b>最高</b><span>113.16</span></div><div class="kv"><b>最低</b><span>101.40</span></div><div class="kv"><b>涨跌幅</b><span>4.05%</span></div><div class="kv"><b>涨跌额</b><span>4.31</span></div><div class="kv"><b>振幅</b><span>11.05%</span></div><div class="kv"><b>成交量</b><span>1.80 亿股</span></div><div class="kv"><b>成交额</b><span>199.46 亿元</span></div></div>
 <div class="tw"><table><thead><tr><th>当前价</th><th>量比</th><th>换手率</th><th>行情来源</th></tr></thead><tbody>
 <tr><td>110.76</td><td>N/A</td><td>N/A</td><td>降级兜底</td></tr>
 </tbody></table></div>
@@ -1543,9 +1510,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <p><b>🐂 最强看多信号</b>: 短期均线系统向上发散</p>
 <p><b>🐻 最强看空信号</b>: 短期乖离率偏高且行情数据降级</p>
 <h4>💼 财务摘要</h4>
-<div class="tw"><table><thead><tr><th>报告期</th><th>营业收入</th><th>归母净利润</th><th>经营现金流</th><th>ROE</th><th>营收同比</th><th>净利同比</th><th>毛利率</th></tr></thead><tbody>
-<tr><td>2026-09-30</td><td>169.56 亿美元</td><td>-152.37 亿美元</td><td>26.40 亿美元</td><td>N/A</td><td>1126.92%</td><td>-25.53%</td><td>22.26%</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>报告期</b><span>2026-09-30</span></div><div class="kv"><b>营业收入</b><span>169.56 亿美元</span></div><div class="kv"><b>归母净利润</b><span>-152.37 亿美元</span></div><div class="kv"><b>经营现金流</b><span>26.40 亿美元</span></div><div class="kv"><b>ROE</b><span>N/A</span></div><div class="kv"><b>营收同比</b><span>1126.92%</span></div><div class="kv"><b>净利同比</b><span>-25.53%</span></div><div class="kv"><b>毛利率</b><span>22.26%</span></div></div>
 <h4>💵 股东回报</h4>
 <div class="tw"><table><thead><tr><th>近12月每股现金分红(税前)</th><th>近12月分红次数</th><th>TTM 股息率</th><th>最近除息日</th></tr></thead><tbody>
 <tr><td>0.0000 美元</td><td>0</td><td>0.00%</td><td>N/A</td></tr>
@@ -1553,7 +1518,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <h4>🧩 关联板块</h4>
 <p>Technology / Software - Application</p>
 <p>*📋 数据来源：数据来源：本地分析上下文及结构化技术指标、财务报表。*</p></div></details></div></details>
-<details class="stock" id="stock-UBER"><summary><span class="nm">Uber Technologies, Inc.<span class="code">UBER</span></span><span class="vd">观望<span class="sc">44</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk">决策</span><span class="bv">当前均线空头排列且震荡整理，建议保持观望，等待趋势企稳。</span></div><div class="bl"><span class="bk">行情</span><span class="bv">收 65.96　0.18%　量比 0.95　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk">价位</span><span class="bv">买 63.22　次 65.90　止损 61.43　目标 67.74</span></div><div class="bl"><span class="bk">仓位</span><span class="bv">0-2成</span></div><div class="bl"><span class="bk">风险</span><span class="bv">均线呈空头排列，中期趋势偏弱；技术面尚未确认反转，存在区间震荡风险</span></div><div class="bl"><span class="bk">利好</span><span class="bv">价格紧贴MA5附近，乖离率较低；布林带下轨及MA5附近具备一定短期支撑</span></div><div class="bl"><span class="bk">清单</span><span class="bv">过 4 · 不过 1 · 待核 1</span></div><div class="bl"><span class="bk">数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
+<details class="stock" id="stock-UBER"><summary><span class="nm"><span class="cd">UBER</span><span class="nn">优步</span></span><span class="vd">观望<span class="sc">44</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🎯</i>决策</span><span class="bv">当前均线空头排列且震荡整理，建议保持观望，等待趋势企稳。</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>行情</span><span class="bv">收 65.96　0.18%　量比 0.95　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">📍</i>操作</span><span class="bv">买 63.22　次 65.90　止损 61.43　目标 67.74</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>仓位</span><span class="bv">0-2成</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🚨</i>风险</span><span class="bv">均线呈空头排列，中期趋势偏弱；技术面尚未确认反转，存在区间震荡风险</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">✨</i>利好</span><span class="bv">价格紧贴MA5附近，乖离率较低；布林带下轨及MA5附近具备一定短期支撑</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>清单</span><span class="bv">过 4 · 不过 1 · 待核 1</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
 <p><b>💭 舆情情绪</b>: 舆情数据缺失，市场整体情绪偏向谨慎震荡。</p>
 <p><b>📊 业绩预期</b>: 最近报告期为2026-09-30，营业收入147.66亿美元，归母净利润5.12亿美元，基本面稳健。</p>
 <p><b>🚨 风险警报</b>:</p>
@@ -1576,9 +1541,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <tr><td>💼 <b>持仓者</b></td><td>持仓者建议：短期震荡整理，关注MA5与下轨支撑，若跌破关键支撑适当减仓防守。</td></tr>
 </tbody></table></div>
 <h4>📈 当日行情</h4>
-<div class="tw"><table><thead><tr><th>收盘</th><th>昨收</th><th>开盘</th><th>最高</th><th>最低</th><th>涨跌幅</th><th>涨跌额</th><th>振幅</th><th>成交量</th><th>成交额</th></tr></thead><tbody>
-<tr><td>65.96</td><td>65.84</td><td>65.58</td><td>66.32</td><td>64.64</td><td>0.18%</td><td>0.12</td><td>2.55%</td><td>1582.05 万股</td><td>N/A</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>收盘</b><span>65.96</span></div><div class="kv"><b>昨收</b><span>65.84</span></div><div class="kv"><b>开盘</b><span>65.58</span></div><div class="kv"><b>最高</b><span>66.32</span></div><div class="kv"><b>最低</b><span>64.64</span></div><div class="kv"><b>涨跌幅</b><span>0.18%</span></div><div class="kv"><b>涨跌额</b><span>0.12</span></div><div class="kv"><b>振幅</b><span>2.55%</span></div><div class="kv"><b>成交量</b><span>1582.05 万股</span></div><div class="kv"><b>成交额</b><span>N/A</span></div></div>
 <div class="tw"><table><thead><tr><th>当前价</th><th>量比</th><th>换手率</th><th>行情来源</th></tr></thead><tbody>
 <tr><td>65.96</td><td>N/A</td><td>N/A</td><td>降级兜底</td></tr>
 </tbody></table></div>
@@ -1647,9 +1610,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <p><b>🐂 最强看多信号</b>: 乖离率极低且贴近MA5支撑</p>
 <p><b>🐻 最强看空信号</b>: 均线呈空头排列(MA5&lt;MA10&lt;MA20)</p>
 <h4>💼 财务摘要</h4>
-<div class="tw"><table><thead><tr><th>报告期</th><th>营业收入</th><th>归母净利润</th><th>经营现金流</th><th>ROE</th><th>营收同比</th><th>净利同比</th><th>毛利率</th></tr></thead><tbody>
-<tr><td>2026-09-30</td><td>147.66 亿美元</td><td>5.12 亿美元</td><td>26.39 亿美元</td><td>12.33%</td><td>9.65%</td><td>-92.27%</td><td>41.44%</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>报告期</b><span>2026-09-30</span></div><div class="kv"><b>营业收入</b><span>147.66 亿美元</span></div><div class="kv"><b>归母净利润</b><span>5.12 亿美元</span></div><div class="kv"><b>经营现金流</b><span>26.39 亿美元</span></div><div class="kv"><b>ROE</b><span>12.33%</span></div><div class="kv"><b>营收同比</b><span>9.65%</span></div><div class="kv"><b>净利同比</b><span>-92.27%</span></div><div class="kv"><b>毛利率</b><span>41.44%</span></div></div>
 <h4>💵 股东回报</h4>
 <div class="tw"><table><thead><tr><th>近12月每股现金分红(税前)</th><th>近12月分红次数</th><th>TTM 股息率</th><th>最近除息日</th></tr></thead><tbody>
 <tr><td>0.0000 美元</td><td>0</td><td>0.00%</td><td>N/A</td></tr>
@@ -1657,7 +1618,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <h4>🧩 关联板块</h4>
 <p>Technology / Software - Application</p>
 <p>*📋 数据来源：基于结构化日线数据、实时行情降级数据及量化指标计算。*</p></div></details></div></details>
-<details class="stock" id="stock-VRT"><summary><span class="nm">Vertiv Holdings, LLC<span class="code">VRT</span></span><span class="vd">观望<span class="sc">38</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk">决策</span><span class="bv">乖离率过高且短期均线呈空头排列，严禁追高，建议逢高观望等待技术修复。</span></div><div class="bl"><span class="bk">行情</span><span class="bv">收 202.65　7.94%　量比 0.9　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk">价位</span><span class="bv">买 183.26　次 191.99　止损 191.99　目标 223.20</span></div><div class="bl"><span class="bk">仓位</span><span class="bv">2-3成</span></div><div class="bl"><span class="bk">风险</span><span class="bv">乖离率过高（MA5乖离率+10.58%），短线超买风险显著，严禁追高。；均线系统当前呈现空头排列（MA5&lt;MA10&lt;MA20），反弹持续性存疑。</span></div><div class="bl"><span class="bk">利好</span><span class="bv">单日股价强势上涨7.94%，动能表现活跃。；基本面盈利能力较强，ROE达到46.57%，经营现金流表现健康。</span></div><div class="bl"><span class="bk">清单</span><span class="bv">过 2 · 不过 2 · 待核 1</span></div><div class="bl"><span class="bk">数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
+<details class="stock" id="stock-VRT"><summary><span class="nm"><span class="cd">VRT</span><span class="nn">维谛技术</span></span><span class="vd">观望<span class="sc">38</span><span class="chev">⌄</span></span></summary><div class="body"><div class="brief"><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🎯</i>决策</span><span class="bv">乖离率过高且短期均线呈空头排列，严禁追高，建议逢高观望等待技术修复。</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>行情</span><span class="bv">收 202.65　7.94%　量比 0.9　换手 0.0%　降级兜底</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">📍</i>操作</span><span class="bv">买 183.26　次 191.99　止损 191.99　目标 223.20</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>仓位</span><span class="bv">2-3成</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">🚨</i>风险</span><span class="bv">乖离率过高（MA5乖离率+10.58%），短线超买风险显著，严禁追高。；均线系统当前呈现空头排列（MA5&lt;MA10&lt;MA20），反弹持续性存疑。</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true">✨</i>利好</span><span class="bv">单日股价强势上涨7.94%，动能表现活跃。；基本面盈利能力较强，ROE达到46.57%，经营现金流表现健康。</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>清单</span><span class="bv">过 2 · 不过 2 · 待核 1</span></div><div class="bl"><span class="bk"><i class="bi" aria-hidden="true"></i>数据</span><span class="bv">行情降级 · 筹码不可用</span></div></div><details class="more"><summary>更多 · 完整原文</summary><div class="full"><h4>📰 重要信息速览</h4>
 <p><b>💭 舆情情绪</b>: 技术面超买震荡，无重大利空，舆情情绪保持中性。</p>
 <p><b>📊 业绩预期</b>: 基于最新财报，公司营收与归母净利润保持良好水平，基本面稳健。</p>
 <p><b>🚨 风险警报</b>:</p>
@@ -1680,9 +1641,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <tr><td>💼 <b>持仓者</b></td><td>持仓者建议：若已获利可逢高适度减仓锁定利润，密切关注MA20支撑位191.99美元，跌破则果断减仓防守。</td></tr>
 </tbody></table></div>
 <h4>📈 当日行情</h4>
-<div class="tw"><table><thead><tr><th>收盘</th><th>昨收</th><th>开盘</th><th>最高</th><th>最低</th><th>涨跌幅</th><th>涨跌额</th><th>振幅</th><th>成交量</th><th>成交额</th></tr></thead><tbody>
-<tr><td>202.65</td><td>187.74</td><td>193.67</td><td>204.05</td><td>193.01</td><td>7.94%</td><td>14.91</td><td>5.88%</td><td>607.83 万股</td><td>N/A</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>收盘</b><span>202.65</span></div><div class="kv"><b>昨收</b><span>187.74</span></div><div class="kv"><b>开盘</b><span>193.67</span></div><div class="kv"><b>最高</b><span>204.05</span></div><div class="kv"><b>最低</b><span>193.01</span></div><div class="kv"><b>涨跌幅</b><span>7.94%</span></div><div class="kv"><b>涨跌额</b><span>14.91</span></div><div class="kv"><b>振幅</b><span>5.88%</span></div><div class="kv"><b>成交量</b><span>607.83 万股</span></div><div class="kv"><b>成交额</b><span>N/A</span></div></div>
 <div class="tw"><table><thead><tr><th>当前价</th><th>量比</th><th>换手率</th><th>行情来源</th></tr></thead><tbody>
 <tr><td>202.65</td><td>N/A</td><td>N/A</td><td>降级兜底</td></tr>
 </tbody></table></div>
@@ -1751,9 +1710,7 @@ details[open] summary{border-bottom:1px solid #2c3448}
 <p><b>🐂 最强看多信号</b>: 单日大涨7.94%且ROE基本面优异</p>
 <p><b>🐻 最强看空信号</b>: MA5乖离率高达+10.58%，均线呈短期空头排列</p>
 <h4>💼 财务摘要</h4>
-<div class="tw"><table><thead><tr><th>报告期</th><th>营业收入</th><th>归母净利润</th><th>经营现金流</th><th>ROE</th><th>营收同比</th><th>净利同比</th><th>毛利率</th></tr></thead><tbody>
-<tr><td>2026-09-30</td><td>43.13 亿美元</td><td>7.64 亿美元</td><td>7.94 亿美元</td><td>46.57%</td><td>61.18%</td><td>91.84%</td><td>38.12%</td></tr>
-</tbody></table></div>
+<div class="kvs"><div class="kv"><b>报告期</b><span>2026-09-30</span></div><div class="kv"><b>营业收入</b><span>43.13 亿美元</span></div><div class="kv"><b>归母净利润</b><span>7.64 亿美元</span></div><div class="kv"><b>经营现金流</b><span>7.94 亿美元</span></div><div class="kv"><b>ROE</b><span>46.57%</span></div><div class="kv"><b>营收同比</b><span>61.18%</span></div><div class="kv"><b>净利同比</b><span>91.84%</span></div><div class="kv"><b>毛利率</b><span>38.12%</span></div></div>
 <h4>💵 股东回报</h4>
 <div class="tw"><table><thead><tr><th>近12月每股现金分红(税前)</th><th>近12月分红次数</th><th>TTM 股息率</th><th>最近除息日</th></tr></thead><tbody>
 <tr><td>0.2890 美元</td><td>4</td><td>0.14%</td><td>2026-11-24</td></tr>
