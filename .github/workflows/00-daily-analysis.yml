@@ -625,6 +625,9 @@ jobs:
 
           # 两趟分流：长持仓 → Gemini，短持仓 + 重点组 → Groq；两份结果合并成一份报告页。
           GROQ_KEY_SAVED="${GROQ_API_KEY:-}"
+          # Groq 会下线旧模型，每天现查一次真实可用的模型，避免硬编码 404。
+          GROQ_MODEL="$(python scripts/pick_groq_model.py 2>/dev/null || true)"
+          echo "🤖 Groq 自动选用模型: ${GROQ_MODEL:-（查不到，走 Gemini 兜底）}"
           LIST_GEMINI="$(python scripts/matrix_watchlist.py gemini 2>/dev/null || true)"
           LIST_GROQ="$(python scripts/matrix_watchlist.py groq 2>/dev/null || true)"
           echo "🤖 长持仓 → Gemini: ${LIST_GEMINI:-（今日无）}"
@@ -641,10 +644,13 @@ jobs:
           fi
           if [ -n "$LIST_GROQ" ]; then
             export STOCK_LIST="$LIST_GROQ"
-            unset GEMINI_API_KEY GEMINI_API_KEYS LLM_CHANNELS
-            export GROQ_API_KEY="$GROQ_KEY_SAVED"
-            export LITELLM_MODEL="groq/llama-3.3-70b-versatile"
-            export LITELLM_FALLBACK_MODELS="groq/openai/gpt-oss-120b"
+            if [ -n "$GROQ_MODEL" ]; then
+              unset GEMINI_API_KEY GEMINI_API_KEYS LLM_CHANNELS LITELLM_FALLBACK_MODELS
+              export GROQ_API_KEY="$GROQ_KEY_SAVED"
+              export LITELLM_MODEL="groq/$GROQ_MODEL"
+            else
+              echo "⚠️ Groq 模型清单取不到，本趟沿用 Gemini 兜底"
+            fi
             python main.py --no-market-review $FORCE_RUN_ARG
             RAN=$((RAN+1))
           fi
