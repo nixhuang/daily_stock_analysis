@@ -632,6 +632,8 @@ jobs:
           LIST_GROQ="$(python scripts/matrix_watchlist.py groq 2>/dev/null || true)"
           echo "🤖 长持仓 → Gemini: ${LIST_GEMINI:-（今日无）}"
           echo "🤖 短持仓/重点 → Groq: ${LIST_GROQ:-（今日无）}"
+          # 免费额度按「每分钟输出 token」限流，逐只留间隔并错开两趟，避免整批被拒。
+          export ANALYSIS_DELAY=8
           PART_GEMINI=""
           RAN=0
           if [ -n "$LIST_GEMINI" ]; then
@@ -643,6 +645,7 @@ jobs:
             RAN=$((RAN+1))
           fi
           if [ -n "$LIST_GROQ" ]; then
+            sleep 45
             export STOCK_LIST="$LIST_GROQ"
             if [ -n "$GROQ_MODEL" ]; then
               unset GEMINI_API_KEY GEMINI_API_KEYS LLM_CHANNELS LITELLM_FALLBACK_MODELS
@@ -672,10 +675,16 @@ jobs:
               unset GEMINI_API_KEY GEMINI_API_KEYS LLM_CHANNELS LITELLM_FALLBACK_MODELS
               export GROQ_API_KEY="$GROQ_KEY_SAVED"
               export LITELLM_MODEL="groq/$GROQ_MODEL"
-              python main.py --no-market-review $FORCE_RUN_ARG
+              # 额度打满时补跑可能一只都出不来；不能因此让整次运行失败、把已有报告也挡在门外。
+              sleep 60
+              python main.py --no-market-review $FORCE_RUN_ARG || true
               NEWEST="$(ls -t reports/report_*.md | head -1)"
-              python scripts/merge_reports.py /tmp/report_before_fix.md "$NEWEST" /tmp/report_fixed.md
-              mv /tmp/report_fixed.md "$NEWEST"
+              if ! cmp -s /tmp/report_before_fix.md "$NEWEST"; then
+                python scripts/merge_reports.py /tmp/report_before_fix.md "$NEWEST" /tmp/report_fixed.md
+                mv /tmp/report_fixed.md "$NEWEST"
+              else
+                echo "⚠️ 补跑没有产出新报告，保留已生成的部分，不覆盖现有报告页"
+              fi
             else
               echo "✅ 当日名单全部已生成报告"
             fi
