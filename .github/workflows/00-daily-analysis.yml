@@ -5,6 +5,10 @@ on:
   # 由 market-monitor/.github/workflows/daily.yml 的 notify-ai 派发本工作流。
   # 这样 AI 报告读到的是当天刚更新的首页灯色，而不是前一天的旧数据。
   # GitHub 页面上的 Run workflow 仍可手动补跑。
+  # 叫醒走仓库级 repository_dispatch：daily 是 fork，GitHub 不允许对它调
+  # /actions/workflows/.../dispatches（固定回 422），但 /dispatches 与网页手动运行都正常。
+  repository_dispatch:
+    types: [matrix-ready]
   workflow_dispatch:
     inputs:
       mode:
@@ -514,7 +518,7 @@ jobs:
           fi
 
           # 判断运行模式
-          MODE="${{ github.event.inputs.mode || 'full' }}"
+          MODE="${{ github.event.inputs.mode || github.event.client_payload.mode || 'full' }}"
           
           echo "=========================================="
           echo "🚀 A股自选股智能分析系统"
@@ -598,7 +602,7 @@ jobs:
           
           # 构建命令行参数
           FORCE_RUN_ARG=""
-          if [ "${{ github.event.inputs.force_run }}" = "true" ]; then
+          if [ "${{ github.event.inputs.force_run || github.event.client_payload.force_run }}" = "true" ]; then
             FORCE_RUN_ARG="--force-run"
             echo "⚡ 已启用强制运行模式（跳过交易日检查）"
           fi
