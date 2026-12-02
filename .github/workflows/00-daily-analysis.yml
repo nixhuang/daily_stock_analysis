@@ -503,8 +503,8 @@ jobs:
             export STOCK_LIST="600519"
           fi
 
-          # 与 NIX-Matrix 看板联动：只分析当天有红/黄灯预警的持仓与重点股（2026-12-02 用户口径）。
-          # 退出码 0 且输出为空 = 今天全绿，按约定不出报告；退出码非 0 = 读不到看板，沿用仓库清单兜底。
+          # 与 NIX-Matrix 看板联动：分析当天红/黄/紫灯 + 统计表白灯名单里的持仓与重点股（2026-12-02 用户口径）。
+          # 退出码 0 且输出为空 = 今天没有任何预警，按约定不出报告；退出码非 0 = 读不到看板，沿用仓库清单兜底。
           set +e
           MATRIX_LIST="$(python scripts/matrix_watchlist.py 2>/dev/null)"
           MATRIX_RC=$?
@@ -512,14 +512,14 @@ jobs:
           if [ "$MATRIX_RC" -ne 0 ]; then
             echo "⚠️ 看板名单读取失败，沿用仓库配置的清单"
           elif [ -z "$MATRIX_LIST" ]; then
-            echo "🌙 今日看板没有红/黄灯异动，按约定不出 AI 报告"
+            echo "🌙 今日看板没有红/黄/紫/白灯异动，按约定不出 AI 报告"
             mkdir -p reports
             printf '# 🎯 %s 决策仪表盘\n\n> 共分析 **0** 只股票 | 🟢买入:0 🟡观望:0 🔴卖出:0\n市场状态：美股 · 盘后\n\n## 📊 分析结果摘要\n' "$(date +%Y-%m-%d)" > "reports/report_$(date +%Y%m%d).md"
             echo "📊 自选股: （今日无）"
             exit 0
           else
             export STOCK_LIST="$MATRIX_LIST"
-            echo "📊 名单来源: NIX-Matrix 看板（仅红/黄灯）"
+            echo "📊 名单来源: NIX-Matrix 看板（红/黄/紫 + 白灯）"
             echo "📊 自选股: $STOCK_LIST"
           fi
 
