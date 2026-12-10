@@ -203,9 +203,11 @@ def gemini_call(prompt, key, model, timeout=180):
     """Gemini REST + Google Search（自己上网查资料），返回 (正文, 出处列表)。"""
     body = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "tools": [{"google_search": {}}],
         "generationConfig": {"maxOutputTokens": 4096},
     }
+    # 默认开联网查资料；MANUAL_NO_SEARCH=1 只用于诊断 429 是不是联网工具额度造成的。
+    if os.environ.get("MANUAL_NO_SEARCH") != "1":
+        body["tools"] = [{"google_search": {}}]
     req = urllib.request.Request(
         GEMINI_API % model,
         data=json.dumps(body).encode("utf-8"),
