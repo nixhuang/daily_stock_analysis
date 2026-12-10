@@ -62,7 +62,6 @@ details[open] summary{border-bottom:1px solid #2c3448}
 .kv{background:#232a3c;border:1px solid #33405a;border-radius:6px;padding:5px 6px;min-width:0}
 .kv b{display:block;color:#8b93a1;font-size:12.5px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kv span{display:block;font-size:14.5px;color:#e6e9f0;line-height:1.3;word-break:break-word}
-.src{font-size:12.5px;color:#8b93a1;margin-top:8px;word-break:break-all}.src a{color:#8fb8f0}
 </style></head><body data-manual-run="__RUN__" data-manual-state="__STATE__"><div class="wrap">
 <div class="topline"><div class="hd">AI 报告</div></div>
 __ROWS__
@@ -236,20 +235,12 @@ def card(s):
     day, _, clock = stamp.rpartition(" ")
     rt_html = ('<span class="rt"><span class="rd">%s</span><span class="rtm">%s</span></span>'
                % (esc(day), esc(clock))) if stamp else ""
-    sources = s.get("sources") or []
-    src_html = ""
-    if sources:
-        links = " · ".join('<a href="%s" target="_blank" rel="noopener">%s</a>' %
-                           (esc(x.get("uri", "")), esc(x.get("title") or x.get("uri", "")))
-                           for x in sources if x.get("uri"))
-        if links:
-            src_html = '<div class="src">出处：%s</div>' % links
     conclusion = s.get("conclusion") or "见正文"
     return ('<details class="stock" id="stock-%s"><summary><span class="nm"><span class="cd">%s</span>%s</span>'
             '%s<span class="vd%s">%s<span class="chev">⌄</span></span></summary>'
-            '<div class="body full">%s%s</div></details>'
+            '<div class="body full">%s</div></details>'
             % (esc(key), esc(key), note_html, rt_html, verdict_tone(conclusion), esc(conclusion),
-               render(s.get("body")), src_html))
+               render(s.get("body"))))
 
 
 BUY_WORDS = ("买", "加", "买入")
