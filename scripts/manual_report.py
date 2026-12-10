@@ -211,8 +211,16 @@ def gemini_call(prompt, key, model, timeout=180):
         data=json.dumps(body).encode("utf-8"),
         headers={"Content-Type": "application/json", "x-goog-api-key": key},
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        data = json.loads(resp.read().decode("utf-8", "replace"))
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8", "replace"))
+    except urllib.error.HTTPError as exc:
+        # 429 / 400 的具体原因在响应体里，带出来才知道是额度、模型还是联网开关的问题。
+        try:
+            detail = exc.read().decode("utf-8", "replace")[:600]
+        except Exception:
+            detail = ""
+        raise RuntimeError("HTTP %s %s" % (exc.code, detail)) from None
     if data.get("promptFeedback", {}).get("blockReason"):
         raise RuntimeError("blocked: %s" % data["promptFeedback"]["blockReason"])
     cands = data.get("candidates") or []
