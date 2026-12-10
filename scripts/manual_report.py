@@ -199,14 +199,47 @@ def make_prompt(code, ctx):
                .replace("__MINE__", mine_text(code, ctx)))
 
 
-def gemini_call(prompt, key, model, timeout=180):
-    """Gemini REST + Google Search（自己上网查资料），返回 (正文, 出处列表)。"""
+RESEARCH_PAGES = [
+    ("行情与历史区间", "https://stockanalysis.com/stocks/{q}/"),
+    ("报价与公司事件", "https://finance.yahoo.com/quote/{C}/"),
+    ("公司资料与新闻", "https://www.nasdaq.com/market-activity/stocks/{q}"),
+]
+
+
+def collect_research(code):
+    """免费层不给 Gemini 搜索工具额度时，由 runner 先抓公开资料喂给模型；出处一并列出。"""
+    mats, urls = [], []
+    for label, tmpl in RESEARCH_PAGES:
+        url = tmpl.format(C=code, q=code.lower())
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (manual-report)"})
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                raw = resp.read(600000).decode("utf-8", "replace")
+        except Exception:
+            continue
+        text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", raw, flags=re.S | re.I)
+        text = re.sub(r"<[^>]+>", " ", text)
+        text = re.sub(r"\s+", " ", html.unescape(text)).strip()[:3000]
+        if text:
+            mats.append("%s：%s" % (label, text))
+            urls.append({"title": label, "uri": url})
+    return mats, urls
+
+
+def materials_prompt(prompt, mats):
+    if not mats:
+        return prompt + "\n\n公开资料这次没抓到，查不到就直说，不要猜、不要编。"
+    return (prompt + "\n\n已查到的公开资料（只以这些为准，查不到就直说，不要猜、不要编）：\n"
+            + "\n".join(mats))
+
+
+def gemini_call(prompt, key, model, use_search=False, timeout=180):
+    """Gemini REST；use_search=True 时开官方搜索工具，否则用已抓好的公开资料。"""
     body = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {"maxOutputTokens": 4096},
     }
-    # 默认开联网查资料；MANUAL_NO_SEARCH=1 只用于诊断 429 是不是联网工具额度造成的。
-    if os.environ.get("MANUAL_NO_SEARCH") != "1":
+    if use_search and os.environ.get("MANUAL_NO_SEARCH") != "1":
         body["tools"] = [{"google_search": {}}]
     req = urllib.request.Request(
         GEMINI_API % model,
@@ -272,17 +305,27 @@ def main():
     ctx = load_context()
     stocks, errors = [], []
     for code in symbols:
+        mats, mat_urls = collect_research(code)
         prompt = make_prompt(code, ctx)
+        p_mats = materials_prompt(prompt, mats)
+        # 先走官方搜索工具；被免费层额度拒了，就自动改吃已抓好的公开资料，必要时换 Lite 模型。
+        attempts = [(prompt, True, model), (prompt, True, model),
+                    (p_mats, False, "gemini-3.5-flash-lite"),
+                    (p_mats, False, "gemini-3.5-flash-lite")]
+        delays = [4, 15, 30]
         text, sources = "", []
         last = ""
-        for attempt in range(2):
+        for attempt, (p, use_search, use_model) in enumerate(attempts):
             try:
-                text, sources = gemini_call(prompt, keys[attempt % len(keys)], model)
+                text, sources = gemini_call(p, keys[attempt % len(keys)], use_model,
+                                            use_search=use_search)
+                if not use_search and not sources:
+                    sources = mat_urls
                 break
             except Exception as exc:
                 last = str(exc)
-                if attempt == 0:
-                    time.sleep(4)
+                if attempt < len(attempts) - 1:
+                    time.sleep(delays[attempt])
         if not text:
             errors.append("%s: %s" % (code, last or "Gemini 没有给出正文"))
             continue
