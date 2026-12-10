@@ -9,6 +9,7 @@
 Gemini 给不出正文就整次标失败，不拿占位文字冒充报告。
 """
 import datetime
+import html
 import json
 import os
 import re
