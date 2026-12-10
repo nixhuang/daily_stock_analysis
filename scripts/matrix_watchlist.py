@@ -8,8 +8,8 @@
 
 用法：
   python scripts/matrix_watchlist.py           -> 全部红/黄/紫/白灯股票
-  python scripts/matrix_watchlist.py gemini    -> 长持仓中的红/黄/紫/白灯股票
-  python scripts/matrix_watchlist.py groq      -> 短持仓 + 重点组中的红/黄/紫/白灯股票
+  python scripts/matrix_watchlist.py gemini    -> 同下（2026-12-04 起保留参数只为兼容旧调用）
+  python scripts/matrix_watchlist.py groq      -> 同下（Groq 已剔除，不再分流）
 """
 import json
 import sys
@@ -41,12 +41,8 @@ def load(kind):
     longs = [k for k, v in positions.items() if (v or {}).get("hold") == "long"]
     shorts = [k for k, v in positions.items() if (v or {}).get("hold") == "short"]
     focus_codes = list(focus)
-    if kind == "gemini":
-        wanted = longs
-    elif kind == "groq":
-        wanted = shorts + focus_codes
-    else:
-        wanted = longs + shorts + focus_codes
+    # 2026-12-04：Groq 已剔除，不再按持仓类型分两趟；任何参数都返回同一份完整名单。
+    wanted = longs + shorts + focus_codes
 
     status = fetch(STATUS_URL)
     active = set()

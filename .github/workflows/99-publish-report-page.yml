@@ -1,7 +1,7 @@
 name: 发布每日报告页
 on:
   workflow_run:
-    workflows: ["每日股票分析"]
+    workflows: ["每日股票分析", "手动股票报告"]
     types: [completed]
   workflow_dispatch:
     inputs:
@@ -13,8 +13,9 @@ permissions:
   actions: read
   contents: write
 jobs:
+  # 00 的手动补跑：沿用老的 Markdown → 网页逻辑。
   publish:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.name == '每日股票分析' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -43,6 +44,53 @@ jobs:
         env:
           SHOW_POINTS: '1'
         run: python scripts/publish_report_page.py
+      - name: 发布到 gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          keep_files: true
+
+  # 10 的手动出报告：成功＝并进最近 6 份并写「已出」记号；
+  # Gemini 给不出 / 超额 / 页面生成失败＝保留旧 6 份，只写「失败」记号。
+  publish_manual:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.name == '手动股票报告'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 下载本次手动报告
+        if: github.event.workflow_run.conclusion == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          pattern: manual-report-*
+          path: artifacts
+          merge-multiple: true
+      - name: 生成网页与本次记号
+        env:
+          MANUAL_STATE: ${{ github.event.workflow_run.conclusion == 'success' && 'ok' || 'failed' }}
+          MANUAL_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: python scripts/publish_manual_page.py
+      - name: 发布到 gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          keep_files: true
+  # 连网页生成这一步自己都挂了：也要把本次记号标成失败，别让首页一直在出。
+  publish_manual_fallback:
+    needs: publish_manual
+    if: always() && needs.publish_manual.result == 'failure' && github.event_name == 'workflow_run' && github.event.workflow_run.name == '手动股票报告'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 只写失败记号，保留旧报告
+        env:
+          MANUAL_STATE: failed
+          MANUAL_RUN_ID: ${{ github.event.workflow_run.id }}
+          MANUAL_OFFLINE: '0'
+        run: python scripts/publish_manual_page.py
       - name: 发布到 gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:

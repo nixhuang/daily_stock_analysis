@@ -1,0 +1,50 @@
+name: 手动股票报告
+on:
+  # 首页点「出报告」会用浏览器把这次的 3 只代码写进这个信号文件；
+  # push 事件是 fork 仓库唯一稳定能创建运行的触发方式（API dispatch 固定 422）。
+  push:
+    branches: [main]
+    paths: ['triggers/manual-report.json']
+  workflow_dispatch:
+    inputs:
+      symbols:
+        description: '最多 3 只股票代码，逗号分隔'
+        required: true
+        type: string
+      run_id:
+        description: '本次出报告记号（网页补跑可留空）'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: manual-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: 按定稿指令问 Gemini（开联网查资料）
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          MANUAL_GEMINI_MODEL: ${{ vars.MANUAL_GEMINI_MODEL || 'gemini-3.8-flash' }}
+          MANUAL_SYMBOLS: ${{ inputs.symbols }}
+          MANUAL_RUN_ID: ${{ inputs.run_id }}
+        run: python scripts/manual_report.py
+      - name: 上传本次报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-report-${{ github.run_id }}
+          path: reports/manual-report.json
+          if-no-files-found: ignore

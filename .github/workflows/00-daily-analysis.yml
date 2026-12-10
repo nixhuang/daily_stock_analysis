@@ -1,19 +1,10 @@
 name: 每日股票分析
 
 on:
-  # 2026-12-02 用户：不再按固定钟点跑。等 NIX-Matrix 首页抓数成功、产物提交到 main 后，
-  # 由 market-monitor/.github/workflows/daily.yml 的 notify-ai 派发本工作流。
-  # 这样 AI 报告读到的是当天刚更新的首页灯色，而不是前一天的旧数据。
-  # GitHub 页面上的 Run workflow 仍可手动补跑。
-  # 叫醒走仓库级 repository_dispatch：daily 是 fork，GitHub 不允许对它调
-  # /actions/workflows/.../dispatches（固定回 422），但 /dispatches 与网页手动运行都正常。
-  # fork 仓库的 API dispatch 不可用（422），repository_dispatch 收得到但不创建运行；
-  # 只有 push 事件稳定。首页抓数完成后更新下面这个信号文件，等于「叫醒」。
-  push:
-    branches: [main]
-    paths: ['triggers/matrix-ready.txt']
-  repository_dispatch:
-    types: [matrix-ready]
+  # 2026-12-04 用户：每天自动全量 AI 报告彻底停掉。
+  # 日常出报告改走 10-manual-report.yml：首页点「出报告」→ 写 triggers/manual-report.json
+  # → 一次最多 3 只、只走 Gemini。本工作流只留在 GitHub 网页上手动补跑，
+  # 不再被 push / repository_dispatch 叫醒，免得哪天又自动跑一大批把免费额度烧光。
   workflow_dispatch:
     inputs:
       mode:
@@ -126,7 +117,6 @@ jobs:
 
           # Gemini AI（主选）
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || secrets.GEMINI_MODEL || 'gemini-3.6-flash' }}
           GEMINI_MODEL_FALLBACK: ${{ vars.GEMINI_MODEL_FALLBACK || secrets.GEMINI_MODEL_FALLBACK || 'gemini-3.5-flash-lite' }}
@@ -623,72 +613,12 @@ jobs:
             echo "⚡ 已启用强制运行模式（跳过交易日检查）"
           fi
 
-          # 两趟分流：长持仓 → Gemini，短持仓 + 重点组 → Groq；两份结果合并成一份报告页。
-          GROQ_KEY_SAVED="${GROQ_API_KEY:-}"
-          # Groq 会下线旧模型，每天现查一次真实可用的模型，避免硬编码 404。
-          GROQ_MODEL="$(python scripts/pick_groq_model.py 2>/dev/null || true)"
-          echo "🤖 Groq 自动选用模型: ${GROQ_MODEL:-（查不到，走 Gemini 兜底）}"
-          LIST_GEMINI="$(python scripts/matrix_watchlist.py gemini 2>/dev/null || true)"
-          LIST_GROQ="$(python scripts/matrix_watchlist.py groq 2>/dev/null || true)"
-          echo "🤖 长持仓 → Gemini: ${LIST_GEMINI:-（今日无）}"
-          echo "🤖 短持仓/重点 → Groq: ${LIST_GROQ:-（今日无）}"
-          # 免费额度按「每分钟输出 token」限流，逐只留间隔并错开两趟，避免整批被拒。
-          export ANALYSIS_DELAY=8
-          PART_GEMINI=""
-          RAN=0
-          if [ -n "$LIST_GEMINI" ]; then
-            export STOCK_LIST="$LIST_GEMINI"
-            unset LITELLM_MODEL LITELLM_FALLBACK_MODELS LLM_CHANNELS GROQ_API_KEY
-            python main.py --no-market-review $FORCE_RUN_ARG
-            PART_GEMINI="/tmp/report_gemini_$(date +%Y%m%d).md"
-            cp "$(ls -t reports/report_*.md | head -1)" "$PART_GEMINI"
-            RAN=$((RAN+1))
-          fi
-          if [ -n "$LIST_GROQ" ]; then
-            sleep 45
-            export STOCK_LIST="$LIST_GROQ"
-            if [ -n "$GROQ_MODEL" ]; then
-              unset GEMINI_API_KEY GEMINI_API_KEYS LLM_CHANNELS LITELLM_FALLBACK_MODELS
-              export GROQ_API_KEY="$GROQ_KEY_SAVED"
-              export LITELLM_MODEL="groq/$GROQ_MODEL"
-            else
-              echo "⚠️ Groq 模型清单取不到，本趟沿用 Gemini 兜底"
-            fi
-            python main.py --no-market-review $FORCE_RUN_ARG
-            RAN=$((RAN+1))
-          fi
-          if [ "$RAN" -eq 2 ] && [ -n "$PART_GEMINI" ]; then
-            LATEST="$(ls -t reports/report_*.md | head -1)"
-            python scripts/merge_reports.py "$PART_GEMINI" "$LATEST" /tmp/report_merged.md
-            mv /tmp/report_merged.md "$LATEST"
-          fi
-
-          # 自愈：任何一趟因配额/模型/网络漏掉股票，用 Groq 补跑一次再合并（按代码去重，不会重复出卡片）。
-          WANT_ALL="$(python scripts/matrix_watchlist.py 2>/dev/null || true)"
-          if [ -n "$WANT_ALL" ] && [ -n "$GROQ_MODEL" ]; then
-            LATEST="$(ls -t reports/report_*.md | head -1)"
-            MISSING="$(WANT_LIST="$WANT_ALL" REPORT_PATH="$LATEST" python scripts/missing_stocks.py 2>/dev/null || true)"
-            if [ -n "$MISSING" ]; then
-              echo "🔧 补跑未生成的股票 → Groq: $MISSING"
-              cp "$LATEST" /tmp/report_before_fix.md
-              export STOCK_LIST="$MISSING"
-              unset GEMINI_API_KEY GEMINI_API_KEYS LLM_CHANNELS LITELLM_FALLBACK_MODELS
-              export GROQ_API_KEY="$GROQ_KEY_SAVED"
-              export LITELLM_MODEL="groq/$GROQ_MODEL"
-              # 额度打满时补跑可能一只都出不来；不能因此让整次运行失败、把已有报告也挡在门外。
-              sleep 60
-              python main.py --no-market-review $FORCE_RUN_ARG || true
-              NEWEST="$(ls -t reports/report_*.md | head -1)"
-              if ! cmp -s /tmp/report_before_fix.md "$NEWEST"; then
-                python scripts/merge_reports.py /tmp/report_before_fix.md "$NEWEST" /tmp/report_fixed.md
-                mv /tmp/report_fixed.md "$NEWEST"
-              else
-                echo "⚠️ 补跑没有产出新报告，保留已生成的部分，不覆盖现有报告页"
-              fi
-            else
-              echo "✅ 当日名单全部已生成报告"
-            fi
-          fi
+          # 2026-12-04：统一 Gemini 单趟；自动全量已停，这里只供手动补跑。
+          LIST_ALL="$(python scripts/matrix_watchlist.py 2>/dev/null || true)"
+          if [ -n "$LIST_ALL" ]; then export STOCK_LIST="$LIST_ALL"; fi
+          unset LITELLM_MODEL LITELLM_FALLBACK_MODELS LLM_CHANNELS
+          export ANALYSIS_DELAY=3
+          python main.py --no-market-review $FORCE_RUN_ARG
       
       - name: 上传分析报告
         uses: actions/upload-artifact@v6
